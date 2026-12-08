@@ -1,0 +1,204 @@
+{
+  "tile": "11-SW-8D",
+  "mesh": {
+    "tile": "11-SW-8D",
+    "groups": 809,
+    "group_counts": {
+      "BUILDING": 776,
+      "INFRASTRUCTURE": 29,
+      "INFRASTRUCTURE(TB)": 1,
+      "TERRAIN(TB)": 1,
+      "VEGETATION(TB)": 1,
+      "WATERBODY": 1
+    },
+    "group_triangles": {
+      "BUILDING": 580038,
+      "INFRASTRUCTURE": 15931,
+      "INFRASTRUCTURE(TB)": 420936,
+      "TERRAIN(TB)": 212268,
+      "VEGETATION(TB)": 162635,
+      "WATERBODY": 149
+    },
+    "vertices": 4175535,
+    "triangles": 1391957,
+    "cache": "E:\\3D-Visualisation-Map\\Tile-based models\\drive_views\\output\\11-SW-8D\\semantics\\cache\\semantic_mesh_v3.npz"
+  },
+  "settings": {
+    "supersample": 2,
+    "overlay_alpha": 0.78,
+    "overlay_shade_min": 0.42,
+    "seam_strength": 0.55,
+    "seam_width": 1,
+    "terrain_bias": 1.0,
+    "near": null,
+    "far": null
+  },
+  "classes": {
+    "names": [
+      "BUILDING",
+      "INFRASTRUCTURE",
+      "INFRASTRUCTURE(TB)",
+      "TERRAIN(TB)",
+      "VEGETATION(TB)",
+      "WATERBODY",
+      "GENERIC"
+    ],
+    "names_zh": [
+      "建筑",
+      "基础设施",
+      "基础设施(TB)",
+      "地形(TB)",
+      "植被(TB)",
+      "水体",
+      "其他"
+    ],
+    "base_colors_rgb": [
+      [
+        190,
+        82,
+        70
+      ],
+      [
+        214,
+        154,
+        72
+      ],
+      [
+        72,
+        80,
+        94
+      ],
+      [
+        148,
+        116,
+        84
+      ],
+      [
+        72,
+        138,
+        88
+      ],
+      [
+        58,
+        112,
+        180
+      ],
+      [
+        128,
+        128,
+        140
+      ]
+    ]
+  },
+  "views": {
+    "front": {
+      "frames": 1009,
+      "fps": 60.0,
+      "output_resolution": [
+        1920,
+        1080
+      ],
+      "render_resolution": [
+        3840,
+        2160
+      ],
+      "mean_depth_coverage": 0.9995952768639349,
+      "mean_missing_fraction_after_mode": 0.0,
+      "class_pixel_fractions": {
+        "建筑": 0.5817666687532084,
+        "基础设施": 0.0008396863834550783,
+        "基础设施(TB)": 0.3713353671274639,
+        "地形(TB)": 0.04024055994311591,
+        "植被(TB)": 0.005817717792756777,
+        "水体": 0.0,
+        "其他": 0.0
+      },
+      "outputs": {
+        "semantic": "E:\\3D-Visualisation-Map\\Tile-based models\\drive_views\\output\\11-SW-8D\\semantics\\front_semantic.mp4",
+        "segmentation": "E:\\3D-Visualisation-Map\\Tile-based models\\drive_views\\output\\11-SW-8D\\semantics\\front_segmentation.mp4"
+      }
+    },
+    "rear": {
+      "frames": 1009,
+      "fps": 60.0,
+      "output_resolution": [
+        1920,
+        1080
+      ],
+      "render_resolution": [
+        3840,
+        2160
+      ],
+      "mean_depth_coverage": 0.9995454838742986,
+      "mean_missing_fraction_after_mode": 0.0,
+      "class_pixel_fractions": {
+        "建筑": 0.3491749104067256,
+        "基础设施": 0.0,
+        "基础设施(TB)": 0.5911438701540326,
+        "地形(TB)": 0.04843632477013426,
+        "植被(TB)": 0.0112448946691076,
+        "水体": 0.0,
+        "其他": 0.0
+      },
+      "outputs": {
+        "semantic": "E:\\3D-Visualisation-Map\\Tile-based models\\drive_views\\output\\11-SW-8D\\semantics\\rear_semantic.mp4",
+        "segmentation": "E:\\3D-Visualisation-Map\\Tile-based models\\drive_views\\output\\11-SW-8D\\semantics\\rear_segmentation.mp4"
+      }
+    },
+    "left": {
+      "frames": 1009,
+      "fps": 60.0,
+      "output_resolution": [
+        1920,
+        1080
+      ],
+      "render_resolution": [
+        3840,
+        2160
+      ],
+      "mean_depth_coverage": 1.0,
+      "mean_missing_fraction_after_mode": 0.0,
+      "class_pixel_fractions": {
+        "建筑": 0.5626519121119798,
+        "基础设施": 0.0,
+        "基础设施(TB)": 0.4017219866877118,
+        "地形(TB)": 0.035529073217584944,
+        "植被(TB)": 9.702798272339072e-05,
+        "水体": 0.0,
+        "其他": 0.0
+      },
+      "outputs": {
+        "semantic": "E:\\3D-Visualisation-Map\\Tile-based models\\drive_views\\output\\11-SW-8D\\semantics\\left_semantic.mp4",
+        "segmentation": "E:\\3D-Visualisation-Map\\Tile-based models\\drive_views\\output\\11-SW-8D\\semantics\\left_segmentation.mp4"
+      }
+    },
+    "right": {
+      "frames": 1009,
+      "fps": 60.0,
+      "output_resolution": [
+        1920,
+        1080
+      ],
+      "render_resolution": [
+        3840,
+        2160
+      ],
+      "mean_depth_coverage": 0.9998165459552303,
+      "mean_missing_fraction_after_mode": 0.0,
+      "class_pixel_fractions": {
+        "建筑": 0.6493941669435895,
+        "基础设施": 0.0,
+        "基础设施(TB)": 0.27479441193193743,
+        "地形(TB)": 0.07579413535192812,
+        "植被(TB)": 1.7285772544886618e-05,
+        "水体": 0.0,
+        "其他": 0.0
+      },
+      "outputs": {
+        "semantic": "E:\\3D-Visualisation-Map\\Tile-based models\\drive_views\\output\\11-SW-8D\\semantics\\right_semantic.mp4",
+        "segmentation": "E:\\3D-Visualisation-Map\\Tile-based models\\drive_views\\output\\11-SW-8D\\semantics\\right_segmentation.mp4"
+      }
+    }
+  },
+  "elapsed_seconds": 6230.2
+}
