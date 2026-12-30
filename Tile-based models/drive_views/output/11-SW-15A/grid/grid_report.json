@@ -1,0 +1,147 @@
+{
+  "tile": "11-SW-15A",
+  "layout": {
+    "top-left": "original",
+    "top-right": "depth",
+    "bottom-left": "semantic_segmentation",
+    "bottom-right": "instance_segmentation"
+  },
+  "settings": {
+    "scale": 1.0,
+    "semantic_kind": "segmentation",
+    "instance_kind": "segmentation",
+    "labels": true
+  },
+  "cell_resolution": [
+    1920,
+    1080
+  ],
+  "grid_resolution": [
+    3840,
+    2160
+  ],
+  "views": {
+    "front": {
+      "frames": 1005,
+      "fps": 60.0,
+      "cell_resolution": [
+        1920,
+        1080
+      ],
+      "grid_resolution": [
+        3840,
+        2160
+      ],
+      "sources": {
+        "original": "original/01_front.mp4",
+        "depth": "depth/front_depth.mp4",
+        "semantic": "semantics/front_segmentation.mp4",
+        "instance": "instances/front_instance_segmentation.mp4"
+      },
+      "output": "grid/front_grid.mp4",
+      "size_mb": 53.19,
+      "previews": [
+        "grid/preview_front_000000_grid.jpg",
+        "grid/preview_front_000502_grid.jpg",
+        "grid/preview_front_001004_grid.jpg"
+      ],
+      "verified": {
+        "frames": 1005,
+        "width": 3840,
+        "height": 2160
+      }
+    },
+    "rear": {
+      "frames": 1005,
+      "fps": 60.0,
+      "cell_resolution": [
+        1920,
+        1080
+      ],
+      "grid_resolution": [
+        3840,
+        2160
+      ],
+      "sources": {
+        "original": "original/02_rear.mp4",
+        "depth": "depth/rear_depth.mp4",
+        "semantic": "semantics/rear_segmentation.mp4",
+        "instance": "instances/rear_instance_segmentation.mp4"
+      },
+      "output": "grid/rear_grid.mp4",
+      "size_mb": 63.26,
+      "previews": [
+        "grid/preview_rear_000000_grid.jpg",
+        "grid/preview_rear_000502_grid.jpg",
+        "grid/preview_rear_001004_grid.jpg"
+      ],
+      "verified": {
+        "frames": 1005,
+        "width": 3840,
+        "height": 2160
+      }
+    },
+    "left": {
+      "frames": 1005,
+      "fps": 60.0,
+      "cell_resolution": [
+        1920,
+        1080
+      ],
+      "grid_resolution": [
+        3840,
+        2160
+      ],
+      "sources": {
+        "original": "original/03_left.mp4",
+        "depth": "depth/left_depth.mp4",
+        "semantic": "semantics/left_segmentation.mp4",
+        "instance": "instances/left_instance_segmentation.mp4"
+      },
+      "output": "grid/left_grid.mp4",
+      "size_mb": 47.39,
+      "previews": [
+        "grid/preview_left_000000_grid.jpg",
+        "grid/preview_left_000502_grid.jpg",
+        "grid/preview_left_001004_grid.jpg"
+      ],
+      "verified": {
+        "frames": 1005,
+        "width": 3840,
+        "height": 2160
+      }
+    },
+    "right": {
+      "frames": 1005,
+      "fps": 60.0,
+      "cell_resolution": [
+        1920,
+        1080
+      ],
+      "grid_resolution": [
+        3840,
+        2160
+      ],
+      "sources": {
+        "original": "original/04_right.mp4",
+        "depth": "depth/right_depth.mp4",
+        "semantic": "semantics/right_segmentation.mp4",
+        "instance": "instances/right_instance_segmentation.mp4"
+      },
+      "output": "grid/right_grid.mp4",
+      "size_mb": 40.87,
+      "previews": [
+        "grid/preview_right_000000_grid.jpg",
+        "grid/preview_right_000502_grid.jpg",
+        "grid/preview_right_001004_grid.jpg"
+      ],
+      "verified": {
+        "frames": 1005,
+        "width": 3840,
+        "height": 2160
+      }
+    }
+  },
+  "contact_sheet": "grid/contact_sheet_grid.jpg",
+  "elapsed_seconds": 165.4
+}
