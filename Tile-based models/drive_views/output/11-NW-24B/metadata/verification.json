@@ -1,0 +1,89 @@
+{
+ "tile": "11-NW-24B",
+ "videos": [
+  {
+   "file": "original/01_front.mp4",
+   "view": "front",
+   "frames": 1005,
+   "fps": 60.0,
+   "width": 1920,
+   "height": 1080,
+   "duration_s": 16.75,
+   "size_mb": 35.4,
+   "sha256": "bb3004b4c75eb2141a5d70ecee5e4aa7f8637d6bf7f42ec26e2f7cf2f4d5d473",
+   "first_frame_ok": true,
+   "mid_frame_ok": true
+  },
+  {
+   "file": "original/02_rear.mp4",
+   "view": "rear",
+   "frames": 1005,
+   "fps": 60.0,
+   "width": 1920,
+   "height": 1080,
+   "duration_s": 16.75,
+   "size_mb": 34.24,
+   "sha256": "eb8f278224ed6d4a36a60ab70fe548670c4b4c79951d70a6aecbaf9722fbde2c",
+   "first_frame_ok": true,
+   "mid_frame_ok": true
+  },
+  {
+   "file": "original/03_left.mp4",
+   "view": "left",
+   "frames": 1005,
+   "fps": 60.0,
+   "width": 1920,
+   "height": 1080,
+   "duration_s": 16.75,
+   "size_mb": 26.17,
+   "sha256": "e0fa53858b1f39a213f9325a8b05be85504a11578b2bf7d297fcaa1e78aa1113",
+   "first_frame_ok": true,
+   "mid_frame_ok": true
+  },
+  {
+   "file": "original/04_right.mp4",
+   "view": "right",
+   "frames": 1005,
+   "fps": 60.0,
+   "width": 1920,
+   "height": 1080,
+   "duration_s": 16.75,
+   "size_mb": 25.56,
+   "sha256": "9e36c25755525bb0283ad0d5352ef7d718917f3c974a22d48ee62beb7b7a3c8e",
+   "first_frame_ok": true,
+   "mid_frame_ok": true
+  }
+ ],
+ "pairwise_apex_difference": [
+  {
+   "a": "01_front.mp4",
+   "b": "02_rear.mp4",
+   "mean_abs_diff": 46.65
+  },
+  {
+   "a": "01_front.mp4",
+   "b": "03_left.mp4",
+   "mean_abs_diff": 51.31
+  },
+  {
+   "a": "01_front.mp4",
+   "b": "04_right.mp4",
+   "mean_abs_diff": 52.56
+  },
+  {
+   "a": "02_rear.mp4",
+   "b": "03_left.mp4",
+   "mean_abs_diff": 43.11
+  },
+  {
+   "a": "02_rear.mp4",
+   "b": "04_right.mp4",
+   "mean_abs_diff": 31.42
+  },
+  {
+   "a": "03_left.mp4",
+   "b": "04_right.mp4",
+   "mean_abs_diff": 38.77
+  }
+ ]
+}
