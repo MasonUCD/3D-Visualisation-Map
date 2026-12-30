@@ -2,14 +2,20 @@
 
 This is the generic version of the 11-SW-8D ``drone_capture`` workflow. It
 reuses the same local Cesium scene, serpentine survey route, coverage-margin
-checks, nadir grid photos, multi-heading oblique photos and nadir video, but
-derives every tile-specific value from the block itself:
+checks, nadir grid photos, multi-heading oblique photos and nadir video.
+
+The original 11-SW-8D flight trajectory is stored as a reusable template in
+``routes/11-SW-8D.json``. By default every block reuses that trajectory: the
+source block gets the exact original route, while other blocks get the same
+route shape translated and, only if needed, uniformly scaled to stay inside
+their own nadir-safe coverage mask. Use ``--route auto`` to fit fresh
+serpentine passes to the coverage mask instead.
+
+Block-specific values still come from the block itself:
 
 * the block centre and ENU frame come from ``3dtiles/tileset.json``;
 * the flyable coverage mask comes from a nadir overview render at 2500 m;
-* the serpentine passes are fitted to the coverage mask's largest valid region
-  (no hard-coded pass coordinates);
-* the oblique shots are kept only when their ground footprint stays inside the
+* oblique shots are kept only when their ground footprint stays inside the
   coverage mask with a margin.
 
 Run ``--block 11-NW-19B --mode all`` for a new block, or
@@ -53,6 +59,11 @@ VIDEO_SPEED_MPS = 40.0
 COVERAGE_ALT_M = 2500.0
 COVERAGE_SIZE = 2048
 ROUTE_SAMPLE_M = 5.0
+ROUTE_DIR = Path(__file__).resolve().parent / "routes"
+DEFAULT_ROUTE_TEMPLATE = ROUTE_DIR / "11-SW-8D.json"
+MIN_ROUTE_SCALE = 0.35
+FIT_SAMPLE_M = 2.0
+FIT_MARGIN_BUFFER_M = 0.25
 
 TILE_ROOT = Path(__file__).resolve().parents[1]
 
@@ -326,6 +337,32 @@ class Coverage:
         )
         return float(value)
 
+    def margins(self, east: np.ndarray, north: np.ndarray) -> np.ndarray:
+        east = np.asarray(east, dtype=np.float64)
+        north = np.asarray(north, dtype=np.float64)
+        col = east / self.mpp + self.width / 2
+        row = self.height / 2 - north / self.mpp
+        valid = (
+            (col >= 0)
+            & (row >= 0)
+            & (col < self.width - 1)
+            & (row < self.height - 1)
+        )
+        col_c = np.clip(col, 0.0, self.width - 2.0)
+        row_c = np.clip(row, 0.0, self.height - 2.0)
+        col0 = col_c.astype(np.int64)
+        row0 = row_c.astype(np.int64)
+        fc = col_c - col0
+        fr = row_c - row0
+        d = self.dist
+        value = (
+            d[row0, col0] * (1 - fc) * (1 - fr)
+            + d[row0, col0 + 1] * fc * (1 - fr)
+            + d[row0 + 1, col0] * (1 - fc) * fr
+            + d[row0 + 1, col0 + 1] * fc * fr
+        )
+        return np.where(valid, value, -1e9)
+
     def footprint_margin(self, corners: list[tuple[float, float]] | None) -> float:
         if corners is None:
             return -1e9
@@ -427,6 +464,201 @@ def build_route(
     return chaikin(corners), kept
 
 
+def load_route_template(path: Path) -> dict:
+    path = Path(path)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if "route_enu" in data:
+        route = [(float(e), float(n)) for e, n in data["route_enu"]]
+    elif "corners_enu" in data:
+        corners = [(float(e), float(n)) for e, n in data["corners_enu"]]
+        route = chaikin(corners, int(data.get("smoothing_iterations", 3)))
+    else:
+        raise RuntimeError(f"route template needs route_enu or corners_enu: {path}")
+    if len(route) < 2:
+        raise RuntimeError(f"route template has too few route points: {path}")
+    center = data.get("center_enu")
+    if center is None:
+        east = [p[0] for p in route]
+        north = [p[1] for p in route]
+        center = ((min(east) + max(east)) / 2.0, (min(north) + max(north)) / 2.0)
+    data["route_enu"] = route
+    data["center_enu"] = (float(center[0]), float(center[1]))
+    data.setdefault("name", data.get("source_block", path.stem))
+    return data
+
+
+def nadir_offsets(
+    altitude: float, width: int, height: int
+) -> list[tuple[float, float]]:
+    corners = footprint(0.0, 0.0, altitude, 0.0, -90.0, width, height)
+    if corners is None:
+        raise RuntimeError("nadir footprint is invalid")
+    p00, p01, p10, p11 = corners
+    return [
+        p00,
+        p01,
+        p10,
+        p11,
+        ((p00[0] + p01[0]) / 2, (p00[1] + p01[1]) / 2),
+        ((p10[0] + p11[0]) / 2, (p10[1] + p11[1]) / 2),
+        ((p00[0] + p10[0]) / 2, (p00[1] + p10[1]) / 2),
+        ((p01[0] + p11[0]) / 2, (p01[1] + p11[1]) / 2),
+        (
+            (p00[0] + p01[0] + p10[0] + p11[0]) / 4,
+            (p00[1] + p01[1] + p10[1] + p11[1]) / 4,
+        ),
+    ]
+
+
+def fit_template_route(
+    template: dict,
+    coverage: Coverage,
+    altitude: float,
+    width: int,
+    height: int,
+    scale: float,
+) -> dict | None:
+    route = template["route_enu"]
+    center_e, center_n = template["center_enu"]
+    dense = resample(route, FIT_SAMPLE_M)
+    rel_e = np.array([(e - center_e) * scale for e, n in dense])
+    rel_n = np.array([(n - center_n) * scale for e, n in dense])
+    offsets = nadir_offsets(altitude, width, height)
+    off_e = np.array([p[0] for p in offsets])
+    off_n = np.array([p[1] for p in offsets])
+    pts_e = (rel_e[:, None] + off_e[None, :]).ravel()
+    pts_n = (rel_n[:, None] + off_n[None, :]).ravel()
+    west, east, south, north = coverage.bounds()
+    rel_route = [(e - center_e, n - center_n) for e, n in route]
+    half_e = max(abs(p[0]) for p in rel_route) * scale + float(np.max(np.abs(off_e)))
+    half_n = max(abs(p[1]) for p in rel_route) * scale + float(np.max(np.abs(off_n)))
+    lo_e = west + half_e
+    hi_e = east - half_e
+    lo_n = south + half_n
+    hi_n = north - half_n
+    if lo_e > hi_e or lo_n > hi_n:
+        return None
+    span = max(hi_e - lo_e, hi_n - lo_n, 1.0)
+    step = max(4.0, span / 80.0)
+    xs = np.arange(lo_e, hi_e + step, step)
+    ys = np.arange(lo_n, hi_n + step, step)
+    best_value = -1e9
+    best_tx = 0.0
+    best_ty = 0.0
+    for ty in ys:
+        values = coverage.margins(
+            xs[:, None] + pts_e[None, :], ty + pts_n[None, :]
+        ).min(axis=1)
+        index = int(np.argmax(values))
+        if values[index] > best_value:
+            best_value = float(values[index])
+            best_tx = float(xs[index])
+            best_ty = float(ty)
+    tx, ty, value = best_tx, best_ty, best_value
+    refine = step
+    while refine > 0.05:
+        improved = False
+        for dx, dy in (
+            (refine, 0.0),
+            (-refine, 0.0),
+            (0.0, refine),
+            (0.0, -refine),
+        ):
+            candidate = float(
+                coverage.margins(tx + dx + pts_e, ty + dy + pts_n).min()
+            )
+            if candidate > value + 1e-6:
+                tx, ty, value = tx + dx, ty + dy, candidate
+                improved = True
+                break
+        if not improved:
+            refine *= 0.5
+    return {"scale": float(scale), "center_enu": [tx, ty], "margin": value}
+
+
+def route_matches_block(template: dict, block: Block) -> bool:
+    if block.name != template.get("source_block"):
+        return False
+    frame = template.get("source_frame")
+    if not frame:
+        return True
+    return (
+        abs(block.frame.lat - float(frame["lat"])) < 1e-5
+        and abs(block.frame.lon - float(frame["lon"])) < 1e-5
+    )
+
+
+def route_from_template(
+    template: dict,
+    block: Block,
+    coverage: Coverage,
+    altitude: float,
+    width: int,
+    height: int,
+) -> tuple[list[tuple[float, float]], list[float], dict]:
+    source = template["route_enu"]
+    center_e, center_n = template["center_enu"]
+    name = template["name"]
+    source_block = template.get("source_block", name)
+    spacing = float(template.get("pass_spacing_m", PASS_SPACING_M))
+    if route_matches_block(template, block):
+        route = list(source)
+        pass_xs = [float(x) for x in template.get("pass_xs_enu", [])]
+        meta = {
+            "template": name,
+            "source_block": source_block,
+            "exact": True,
+            "scale": 1.0,
+            "center_enu": [center_e, center_n],
+            "pass_spacing_m": spacing,
+        }
+        return route, pass_xs, meta
+    threshold = NADIR_MARGIN_M + FIT_MARGIN_BUFFER_M
+    chosen = fit_template_route(template, coverage, altitude, width, height, 1.0)
+    if chosen is None or chosen["margin"] < threshold:
+        low = fit_template_route(
+            template, coverage, altitude, width, height, MIN_ROUTE_SCALE
+        )
+        if low is None or low["margin"] < threshold:
+            raise RuntimeError(
+                f"route template '{name}' cannot fit inside block {block.name}; "
+                "use --route auto to fit new serpentine passes"
+            )
+        lo_scale, hi_scale = MIN_ROUTE_SCALE, 1.0
+        chosen = low
+        for _ in range(10):
+            mid = (lo_scale + hi_scale) / 2.0
+            candidate = fit_template_route(
+                template, coverage, altitude, width, height, mid
+            )
+            if candidate is not None and candidate["margin"] >= threshold:
+                chosen = candidate
+                lo_scale = mid
+            else:
+                hi_scale = mid
+            if hi_scale - lo_scale < 0.005:
+                break
+    scale = float(chosen["scale"])
+    tx, ty = chosen["center_enu"]
+    route = [
+        (tx + scale * (e - center_e), ty + scale * (n - center_n))
+        for e, n in source
+    ]
+    pass_xs = [
+        float(tx + scale * (float(x) - center_e))
+        for x in template.get("pass_xs_enu", [])
+    ]
+    meta = {
+        "template": name,
+        "source_block": source_block,
+        "exact": False,
+        "scale": scale,
+        "center_enu": [float(tx), float(ty)],
+        "pass_spacing_m": spacing * scale,
+    }
+    return route, pass_xs, meta
+
+
 def plan(
     block: Block,
     coverage: "Coverage",
@@ -436,8 +668,24 @@ def plan(
     width: int = PHOTO_WIDTH,
     height: int = PHOTO_HEIGHT,
     pass_spacing: float = PASS_SPACING_M,
+    route_mode: str = "template",
+    route_template: Path | None = DEFAULT_ROUTE_TEMPLATE,
 ) -> dict:
-    polyline, pass_xs = build_route(coverage, ALTITUDE_M, width, height, pass_spacing)
+    route_meta: dict | None = None
+    effective_spacing = pass_spacing
+    if route_mode == "template":
+        template_path = Path(route_template or DEFAULT_ROUTE_TEMPLATE)
+        template = load_route_template(template_path)
+        polyline, pass_xs, route_meta = route_from_template(
+            template, block, coverage, ALTITUDE_M, width, height
+        )
+        effective_spacing = route_meta["pass_spacing_m"]
+    elif route_mode == "auto":
+        polyline, pass_xs = build_route(
+            coverage, ALTITUDE_M, width, height, pass_spacing
+        )
+    else:
+        raise RuntimeError(f"unknown route mode: {route_mode}")
     grid = resample(polyline, photo_step)
     video_samples = resample(polyline, speed / fps)
 
@@ -481,11 +729,12 @@ def plan(
                         }
                     )
 
-    return {
+    result = {
         "block": block.name,
         "altitude_m": ALTITUDE_M,
-        "pass_xs_enu": pass_xs,
-        "pass_spacing_m": pass_spacing,
+        "route_source": route_mode,
+        "pass_xs_enu": [float(x) for x in pass_xs],
+        "pass_spacing_m": effective_spacing,
         "route_length_m": sum(math.dist(a, b) for a, b in zip(polyline, polyline[1:])),
         "coverage_overview": "coverage/overview_2500.png",
         "coverage_altitude_m": COVERAGE_ALT_M,
@@ -502,6 +751,9 @@ def plan(
         },
         "oblique_shots": oblique,
     }
+    if route_meta is not None:
+        result["route_template"] = route_meta
+    return result
 
 
 def write_capture_page(block: Block) -> Path:
@@ -553,6 +805,21 @@ def capture_coverage(
         context.close()
 
 
+def make_plan(args, block: Block, coverage: Coverage) -> dict:
+    return plan(
+        block,
+        coverage,
+        args.photo_step,
+        args.fps,
+        args.speed,
+        args.width,
+        args.height,
+        args.pass_spacing,
+        args.route,
+        args.route_template,
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--block", default=DEFAULT_BLOCK)
@@ -573,6 +840,18 @@ def main() -> int:
     parser.add_argument("--speed", type=float, default=VIDEO_SPEED_MPS)
     parser.add_argument("--photo-step", type=float, default=PHOTO_STEP_M)
     parser.add_argument("--pass-spacing", type=float, default=PASS_SPACING_M)
+    parser.add_argument(
+        "--route",
+        choices=("template", "auto"),
+        default="template",
+        help="reuse the 11-SW-8D trajectory template (default) or auto-fit passes",
+    )
+    parser.add_argument(
+        "--route-template",
+        type=Path,
+        default=DEFAULT_ROUTE_TEMPLATE,
+        help="trajectory template JSON reused when --route template",
+    )
     parser.add_argument("--video-sse", type=int, default=8)
     parser.add_argument("--settle", type=float, default=0.35)
     parser.add_argument("--max-photos", type=int, default=0)
@@ -596,16 +875,7 @@ def main() -> int:
 
     if not needs_browser:
         coverage = Coverage(coverage_path)
-        flight = plan(
-            block,
-            coverage,
-            args.photo_step,
-            args.fps,
-            args.speed,
-            args.width,
-            args.height,
-            args.pass_spacing,
-        )
+        flight = make_plan(args, block, coverage)
         write_plan(block, out, flight)
         summarize(flight)
         return 0
@@ -631,16 +901,7 @@ def main() -> int:
                         return 0
 
                 coverage = Coverage(coverage_path)
-                flight = plan(
-                    block,
-                    coverage,
-                    args.photo_step,
-                    args.fps,
-                    args.speed,
-                    args.width,
-                    args.height,
-                    args.pass_spacing,
-                )
+                flight = make_plan(args, block, coverage)
                 write_plan(block, out, flight)
                 summarize(flight)
                 if args.mode == "plan":

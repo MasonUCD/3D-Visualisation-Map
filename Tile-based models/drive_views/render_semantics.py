@@ -8,7 +8,8 @@ colour image with area filtering so object edges stay anti-aliased instead of
 jagged.
 
 With ``--label-kind semantic`` (the default) each official class has exactly one
-colour and adjacent same-class objects receive a thin neutral boundary seam.
+colour and no boundary seams are drawn, so adjacent same-class objects (for
+example buildings) blend into one flat class region.
 
 With ``--label-kind instance`` every Individualised object gets one fixed colour
 from :mod:`instance_palette`.  The palette stays inside each official class's
@@ -66,7 +67,6 @@ from semantic_scene import (  # noqa: E402
     CLASS_NAMES_EN,
     CLASS_NAMES_ZH,
     CLASS_TERRAIN_TB,
-    SEAM_CLASSES,
     SemanticMesh,
     build_semantic_mesh,
 )
@@ -142,7 +142,7 @@ def _make_legend(width: int, height: int, kind: str = "semantic") -> tuple[np.nd
         draw.text((left + 18, y + 9), "每个物体一个固定颜色", font=note_font, fill=(200, 200, 206, 255))
         draw.text((left + 18, y + 29), "细线 = 物体边界；黑色 = 天空 / 无数据", font=note_font, fill=(200, 200, 206, 255))
     else:
-        draw.text((left + 18, y + 9), "同类物体之间细线 = 物体边界", font=note_font, fill=(200, 200, 206, 255))
+        draw.text((left + 18, y + 9), "不同类别以颜色区分，同类之间无分界线", font=note_font, fill=(200, 200, 206, 255))
         draw.text((left + 18, y + 29), "黑色 = 天空 / 无数据", font=note_font, fill=(200, 200, 206, 255))
     rgba = np.asarray(panel, dtype=np.uint8)
     bgr = cv2.cvtColor(rgba[:, :, :3], cv2.COLOR_RGB2BGR)
@@ -239,32 +239,18 @@ def _fill_mesh_holes(ids: np.ndarray, valid: np.ndarray, radius: int = 4) -> np.
     return np.where(missing, grown, ids).astype(np.int32)
 
 
-def _compose(ids: np.ndarray, palette_bgr: np.ndarray, classes: np.ndarray, rgb: np.ndarray,
+def _compose(ids: np.ndarray, palette_bgr: np.ndarray, rgb: np.ndarray,
              alpha: float, shade_min: float, seam_strength: float,
              seam_width: int, seam_all: bool = False) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     height, width = rgb.shape[:2]
     mask4 = (ids >= 0).astype(np.float32)
     colors4 = palette_bgr[np.clip(ids, 0, len(palette_bgr) - 1)].copy()
     colors4[ids < 0] = 0
-    if seam_strength > 0 and seam_width > 0:
-        class4 = classes[np.clip(ids, 0, len(classes) - 1)]
+    if seam_all and seam_strength > 0 and seam_width > 0:
         valid4 = ids >= 0
         boundary = np.zeros(ids.shape, dtype=bool)
-        if seam_all:
-            boundary[:-1, :] |= valid4[:-1, :] & valid4[1:, :] & (ids[:-1, :] != ids[1:, :])
-            boundary[:, :-1] |= valid4[:, :-1] & valid4[:, 1:] & (ids[:, :-1] != ids[:, 1:])
-        else:
-            seam_class = np.isin(class4, list(SEAM_CLASSES))
-            boundary[:-1, :] |= (
-                valid4[:-1, :] & valid4[1:, :] & seam_class[:-1, :] & seam_class[1:, :]
-                & (ids[:-1, :] != ids[1:, :])
-                & (class4[:-1, :] == class4[1:, :])
-            )
-            boundary[:, :-1] |= (
-                valid4[:, :-1] & valid4[:, 1:] & seam_class[:, :-1] & seam_class[:, 1:]
-                & (ids[:, :-1] != ids[:, 1:])
-                & (class4[:, :-1] == class4[:, 1:])
-            )
+        boundary[:-1, :] |= valid4[:-1, :] & valid4[1:, :] & (ids[:-1, :] != ids[1:, :])
+        boundary[:, :-1] |= valid4[:, :-1] & valid4[:, 1:] & (ids[:, :-1] != ids[:, 1:])
         if boundary.any():
             boundary = cv2.dilate(boundary.astype(np.uint8), np.ones((3, 3), np.uint8), iterations=seam_width) > 0
             boundary &= valid4
@@ -326,6 +312,7 @@ def _render_view(tile, view, report, mesh: SemanticMesh, scene, origin: np.ndarr
 
     palette_bgr = mesh.colors_rgb[:, ::-1].copy()
     classes = mesh.classes
+    seam_all = kind == "instance"
     for stale in out_dir.glob(f"preview_{view.key}_*.jpg"):
         try:
             stale.unlink()
@@ -370,8 +357,8 @@ def _render_view(tile, view, report, mesh: SemanticMesh, scene, origin: np.ndarr
             ids = _fill_mesh_holes(ids, valid, radius=args.hole_radius)
             stats_missing += float((valid & (ids < 0)).mean())
             segmentation, overlay, coverage = _compose(
-                ids, palette_bgr, classes, rgb, args.overlay_alpha, args.overlay_shade_min,
-                args.seam_strength, args.seam_width, seam_all=(kind == "instance"),
+                ids, palette_bgr, rgb, args.overlay_alpha, args.overlay_shade_min,
+                args.seam_strength, args.seam_width, seam_all=seam_all,
             )
             if panel_bgr is not None:
                 segmentation = _apply_legend(segmentation, panel_bgr, panel_alpha)
@@ -452,9 +439,10 @@ def main(argv=None) -> int:
                         help="minimum brightness multiplier for the luminance-preserving overlay; "
                              "default 0.42 semantic, 0.55 instance")
     parser.add_argument("--seam-strength", type=float, default=None,
-                        help="darkening applied to object boundaries; default 0.55 semantic, 0.65 instance")
+                        help="instance boundary seam strength; semantic mode never draws seams "
+                             "(default 0 semantic, 0.65 instance)")
     parser.add_argument("--seam-width", type=int, default=1,
-                        help="4K dilation passes for the object boundary seam")
+                        help="4K dilation passes for the instance boundary seam")
     parser.add_argument("--terrain-bias", type=float, default=1.0,
                         help="lower TERRAIN(TB) vertices by this many metres so INFRASTRUCTURE(TB) wins at shared surfaces")
     parser.add_argument("--include-generic", action="store_true",
@@ -473,7 +461,7 @@ def main(argv=None) -> int:
                         help="override the output folder (useful for short test renders)")
     args = parser.parse_args(argv)
     if args.seam_strength is None:
-        args.seam_strength = 0.65 if args.label_kind == "instance" else 0.55
+        args.seam_strength = 0.65 if args.label_kind == "instance" else 0.0
     if args.overlay_shade_min is None:
         args.overlay_shade_min = (
             DEFAULT_INSTANCE_SHADE_MIN if args.label_kind == "instance" else DEFAULT_OVERLAY_SHADE_MIN

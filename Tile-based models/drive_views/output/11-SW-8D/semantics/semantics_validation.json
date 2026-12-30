@@ -82,21 +82,21 @@
         907,
         1008
       ],
-      "known_fraction": 0.9943259765746683,
+      "known_fraction": 0.9984875552925051,
       "class_pixel_fractions": {
-        "BUILDING": 0.5375818230989633,
-        "INFRASTRUCTURE": 0.002080366756080718,
-        "INFRASTRUCTURE(TB)": 0.41265377087817057,
-        "TERRAIN(TB)": 0.0433008736490872,
-        "VEGETATION(TB)": 0.0043831656176982646,
+        "BUILDING": 0.5395359578716142,
+        "INFRASTRUCTURE": 0.002072241995186321,
+        "INFRASTRUCTURE(TB)": 0.4109274049226686,
+        "TERRAIN(TB)": 0.04309949811170858,
+        "VEGETATION(TB)": 0.0043648970988222095,
         "WATERBODY": 0.0,
         "GENERIC": 0.0
       },
       "surface_speckle_components": 0,
       "surface_components_total": 22,
-      "surface_mean_largest_fraction": 0.9992209090913277,
+      "surface_mean_largest_fraction": 0.9992154517957541,
       "enclosed_unlabeled_holes": 0,
-      "boundary_gradient_ratio": 2.6487480231693814
+      "boundary_gradient_ratio": 2.5939168759754727
     },
     "rear": {
       "passed": true,
@@ -117,21 +117,21 @@
         907,
         1008
       ],
-      "known_fraction": 0.9959866207712915,
+      "known_fraction": 0.9979952962432247,
       "class_pixel_fractions": {
-        "BUILDING": 0.2611687223620748,
+        "BUILDING": 0.26267559616195263,
         "INFRASTRUCTURE": 0.0,
-        "INFRASTRUCTURE(TB)": 0.6322182705573776,
-        "TERRAIN(TB)": 0.09014341324540542,
-        "VEGETATION(TB)": 0.016469593835142207,
+        "INFRASTRUCTURE(TB)": 0.6309369805427334,
+        "TERRAIN(TB)": 0.08995105601550925,
+        "VEGETATION(TB)": 0.016436367279804742,
         "WATERBODY": 0.0,
         "GENERIC": 0.0
       },
       "surface_speckle_components": 0,
-      "surface_components_total": 37,
-      "surface_mean_largest_fraction": 0.9986363498502782,
+      "surface_components_total": 34,
+      "surface_mean_largest_fraction": 0.9987924504425959,
       "enclosed_unlabeled_holes": 0,
-      "boundary_gradient_ratio": 3.323636089052473
+      "boundary_gradient_ratio": 3.286486795970372
     },
     "left": {
       "passed": true,
@@ -152,12 +152,12 @@
         907,
         1008
       ],
-      "known_fraction": 0.9973981371877142,
+      "known_fraction": 0.9989528689801258,
       "class_pixel_fractions": {
-        "BUILDING": 0.5055043221140295,
+        "BUILDING": 0.5062962322549139,
         "INFRASTRUCTURE": 0.0,
-        "INFRASTRUCTURE(TB)": 0.46139486655751094,
-        "TERRAIN(TB)": 0.03310081132845959,
+        "INFRASTRUCTURE(TB)": 0.4606741187621391,
+        "TERRAIN(TB)": 0.03302964898294691,
         "VEGETATION(TB)": 0.0,
         "WATERBODY": 0.0,
         "GENERIC": 0.0
@@ -166,7 +166,7 @@
       "surface_components_total": 7,
       "surface_mean_largest_fraction": 1.0,
       "enclosed_unlabeled_holes": 0,
-      "boundary_gradient_ratio": 1.5157954948289054
+      "boundary_gradient_ratio": 1.5122641580445426
     },
     "right": {
       "passed": true,
@@ -187,12 +187,12 @@
         907,
         1008
       ],
-      "known_fraction": 0.9992162482088344,
+      "known_fraction": 0.9995275216497415,
       "class_pixel_fractions": {
-        "BUILDING": 0.6687134705288925,
+        "BUILDING": 0.6688187436388431,
         "INFRASTRUCTURE": 0.0,
-        "INFRASTRUCTURE(TB)": 0.20103219332078845,
-        "TERRAIN(TB)": 0.13025433615031903,
+        "INFRASTRUCTURE(TB)": 0.20096927610414647,
+        "TERRAIN(TB)": 0.13021198025701042,
         "VEGETATION(TB)": 0.0,
         "WATERBODY": 0.0,
         "GENERIC": 0.0
@@ -201,7 +201,7 @@
       "surface_components_total": 6,
       "surface_mean_largest_fraction": 1.0,
       "enclosed_unlabeled_holes": 0,
-      "boundary_gradient_ratio": 1.9757192816053117
+      "boundary_gradient_ratio": 1.9665699430874415
     }
   }
 }

@@ -1,0 +1,637 @@
+{
+  "tile": "11-SW-8A",
+  "passed": true,
+  "scene": {
+    "passed": true,
+    "errors": [],
+    "warnings": [
+      "4 instance(s) merge small cross-label parts into one physical object"
+    ],
+    "groups": 1220,
+    "triangles": 985129,
+    "vertices": 2955387,
+    "unique_instance_colours": 138,
+    "repeated_colour_instances": 1082,
+    "class_colour_counts": {
+      "BUILDING": 84,
+      "INFRASTRUCTURE": 10,
+      "INFRASTRUCTURE(TB)": 39,
+      "TERRAIN(TB)": 1,
+      "VEGETATION(TB)": 1,
+      "WATERBODY": 3
+    },
+    "neighbour_edges": 6848,
+    "min_neighbour_delta_e": 7.071067810058594,
+    "mean_neighbour_delta_e": 41.745186975347664,
+    "adjacent_pairs_below_threshold": 0,
+    "merged_groups": [
+      {
+        "label": "B332831674501063A0",
+        "object_ids": [
+          "B332831674501063A0",
+          "I332611673303063A0"
+        ],
+        "folders": [
+          "BUILDING",
+          "INFRASTRUCTURE"
+        ]
+      },
+      {
+        "label": "I333791655503063A0",
+        "object_ids": [
+          "B334381661201063A0",
+          "B334561660901063A0",
+          "I333791655503063A0"
+        ],
+        "folders": [
+          "BUILDING",
+          "INFRASTRUCTURE"
+        ]
+      },
+      {
+        "label": "I335121649803063A0",
+        "object_ids": [
+          "B335241652401063A0",
+          "I335121649803063A0"
+        ],
+        "folders": [
+          "BUILDING",
+          "INFRASTRUCTURE"
+        ]
+      },
+      {
+        "label": "I335441656603063A0",
+        "object_ids": [
+          "B335641656901063A0",
+          "I335441656603063A0"
+        ],
+        "folders": [
+          "BUILDING",
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "pointcloud_check": {
+      "passed": true,
+      "instances_csv": "E:\\3D-Visualisation-Map\\Tile-based models\\download\\11-SW-8A_pointcloud\\instances.csv",
+      "groups": 1220,
+      "matched_groups": 1145,
+      "missing_groups": [
+        "B330271653301063A0",
+        "B330581650501063A0",
+        "B330861651302063A0",
+        "B330981638802063A0",
+        "B331021641602063A0",
+        "B331101635802063A0",
+        "B331571638502063A0",
+        "B331971634201063A0",
+        "B331991640301063A0",
+        "B332271621801063A0",
+        "B332301656902063A0",
+        "B332451647402063A0",
+        "B332491657602063A0",
+        "B332501651102063A0",
+        "B332611658002063A0",
+        "B332711650101063A0",
+        "B332811626302063A0",
+        "B332831622501063A0",
+        "B332891655901063A0",
+        "B333101628902063A0",
+        "B333291643801063A0",
+        "B333301638601063A0",
+        "B333311631502063A0",
+        "B333531625601063A0",
+        "B333651635201063A0",
+        "B333901639402063A0",
+        "B333921637002063A0",
+        "B333971639902063A0",
+        "B333991640101063A0",
+        "B334091651401063A0",
+        "B334211642502063A0",
+        "B334231638002063A0",
+        "B334361632801063A0",
+        "B334471648202063A0",
+        "B334591629802063A0",
+        "B334721636502063A0",
+        "B334731623901063A0",
+        "B334981625601063A0",
+        "B334981641901063A0",
+        "B335081629601063A0",
+        "B335201642902063A0",
+        "B335301622901063A0",
+        "B335341634102063A0",
+        "B335421631601063A0",
+        "B335471635101063A0",
+        "B335651625402063A0",
+        "B335721629002063A0",
+        "B335771622002063A0",
+        "B335811649401063A0",
+        "B335821636401063A0",
+        "B335921642401063A0",
+        "B335971621601063A0",
+        "B336071657401063A0",
+        "B336121626302063A0",
+        "B336141669601063A0",
+        "B336271625202063A0",
+        "B336461624202063A0",
+        "B336501640101063A0",
+        "B336551637901063A0",
+        "B336761666601063A0",
+        "B336811637102063A0",
+        "B336871654501063A0",
+        "B336961638902063A0",
+        "B336971621802063A0",
+        "B337071643102063A0",
+        "B337141624402063A0",
+        "B337141645502063A0",
+        "B337181674801063A0",
+        "B337201628501063A0",
+        "B337351665401063A0",
+        "B337381636002063A0",
+        "B337391622501063A0",
+        "I331401626003063A0",
+        "I332081647903063A0",
+        "W332291643903062A1"
+      ],
+      "mismatched_groups": [],
+      "matched_fraction": 0.9385245901639344
+    }
+  },
+  "views": {
+    "front": {
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        "147 sampled object pixels are outside the palette tolerance",
+        "thin instances are only 92.6% one colour at compression edges",
+        "low-consistency instances: I330001620001062A2|F0340@221:0.926"
+      ],
+      "frames": 1005,
+      "fps": 60.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sampled_frames": [
+        {
+          "frame": 0,
+          "valid_fraction": 0.8097019675925926,
+          "consistency_fraction": 0.9999934484734347,
+          "unknown_fraction": 1.1911866482270973e-06,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 2,
+          "visible_instances": 18,
+          "mean_instance_consistency": 0.9988124188625372
+        },
+        {
+          "frame": 80,
+          "valid_fraction": 0.8135421489197531,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 17,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 221,
+          "valid_fraction": 0.8103139467592593,
+          "consistency_fraction": 0.9999458419405963,
+          "unknown_fraction": 4.1064902185188425e-05,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 5,
+          "visible_instances": 17,
+          "mean_instance_consistency": 0.9954028147388498
+        },
+        {
+          "frame": 502,
+          "valid_fraction": 0.8258796296296296,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 11,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 723,
+          "valid_fraction": 0.8234799382716049,
+          "consistency_fraction": 0.9999982431153547,
+          "unknown_fraction": 1.1712564301978017e-06,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 2,
+          "visible_instances": 18,
+          "mean_instance_consistency": 0.9999924520989418
+        },
+        {
+          "frame": 904,
+          "valid_fraction": 0.8234047067901235,
+          "consistency_fraction": 0.9999566595525861,
+          "unknown_fraction": 4.216908397035982e-05,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 1,
+          "visible_instances": 17,
+          "mean_instance_consistency": 0.9973918866528038
+        },
+        {
+          "frame": 1004,
+          "valid_fraction": 0.8222376543209876,
+          "consistency_fraction": 0.9999976539479364,
+          "unknown_fraction": 1.1730260317936975e-06,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 1,
+          "visible_instances": 12,
+          "mean_instance_consistency": 0.9999730944117093
+        }
+      ],
+      "instance_color_match_fraction": 0.9999845943282546,
+      "instance_consistency_min": 0.9257425742574258,
+      "instance_consistency_mean": 0.9986879521264114,
+      "mismatch_large_components": 0,
+      "mismatch_small_components": 11,
+      "unknown_object_pixels": 147,
+      "boundary_gradient_ratio": 7.178307056427002,
+      "temporal_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          251,
+          252
+        ],
+        [
+          502,
+          503
+        ],
+        [
+          753,
+          754
+        ],
+        [
+          1003,
+          1004
+        ]
+      ],
+      "temporal_delta_mean": 0.3568164086577916,
+      "temporal_delta_max": 2.2360680103302,
+      "temporal_low_instances": [],
+      "temporal_warning_instances": []
+    },
+    "rear": {
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        "164 sampled object pixels are outside the palette tolerance"
+      ],
+      "frames": 1005,
+      "fps": 60.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sampled_frames": [
+        {
+          "frame": 0,
+          "valid_fraction": 0.8122810570987654,
+          "consistency_fraction": 0.999999406297756,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 1,
+          "visible_instances": 19,
+          "mean_instance_consistency": 0.999999303354349
+        },
+        {
+          "frame": 80,
+          "valid_fraction": 0.8165489969135803,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 17,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 221,
+          "valid_fraction": 0.811430362654321,
+          "consistency_fraction": 0.9999988113506504,
+          "unknown_fraction": 1.1886493496305084e-06,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 1,
+          "visible_instances": 21,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 502,
+          "valid_fraction": 0.8144598765432098,
+          "consistency_fraction": 0.9999680258445914,
+          "unknown_fraction": 2.3684559561930386e-05,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 1,
+          "visible_instances": 23,
+          "mean_instance_consistency": 0.9984492562173339
+        },
+        {
+          "frame": 723,
+          "valid_fraction": 0.8404938271604938,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 11,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 904,
+          "valid_fraction": 0.8023673804012346,
+          "consistency_fraction": 0.999986176131709,
+          "unknown_fraction": 1.1419717283862316e-05,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 5,
+          "visible_instances": 13,
+          "mean_instance_consistency": 0.9999982996226122
+        },
+        {
+          "frame": 1004,
+          "valid_fraction": 0.8124710648148148,
+          "consistency_fraction": 0.9999376758431568,
+          "unknown_fraction": 6.113703004617923e-05,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 3,
+          "visible_instances": 13,
+          "mean_instance_consistency": 0.9985646020709418
+        }
+      ],
+      "instance_color_match_fraction": 0.999984375481668,
+      "instance_consistency_min": 0.964332892998679,
+      "instance_consistency_mean": 0.9995353622115172,
+      "mismatch_large_components": 0,
+      "mismatch_small_components": 11,
+      "unknown_object_pixels": 164,
+      "boundary_gradient_ratio": 6.191920689174107,
+      "temporal_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          251,
+          252
+        ],
+        [
+          502,
+          503
+        ],
+        [
+          753,
+          754
+        ],
+        [
+          1003,
+          1004
+        ]
+      ],
+      "temporal_delta_mean": 0.2344098869434073,
+      "temporal_delta_max": 1.7320507764816284,
+      "temporal_low_instances": [],
+      "temporal_warning_instances": []
+    },
+    "left": {
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        "37 small mislabelled speckle components (compression-level)",
+        "73 sampled object pixels are outside the palette tolerance"
+      ],
+      "frames": 1005,
+      "fps": 60.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sampled_frames": [
+        {
+          "frame": 0,
+          "valid_fraction": 0.8592250192901234,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 4,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 80,
+          "valid_fraction": 0.8555449459876543,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 5,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 221,
+          "valid_fraction": 0.8523939043209876,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 6,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 502,
+          "valid_fraction": 0.8330796682098766,
+          "consistency_fraction": 0.9999971056004316,
+          "unknown_fraction": 1.1577598273548545e-06,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 2,
+          "visible_instances": 12,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 723,
+          "valid_fraction": 0.8428322723765432,
+          "consistency_fraction": 0.9999382043912646,
+          "unknown_fraction": 4.062489092788967e-05,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 35,
+          "visible_instances": 4,
+          "mean_instance_consistency": 0.999971910872157
+        },
+        {
+          "frame": 904,
+          "valid_fraction": 0.8569931520061729,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 5,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 1004,
+          "valid_fraction": 0.8565176504629629,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 6,
+          "mean_instance_consistency": 1.0
+        }
+      ],
+      "instance_color_match_fraction": 0.9999908513713794,
+      "instance_consistency_min": 0.999887643488628,
+      "instance_consistency_mean": 0.9999973248449673,
+      "mismatch_large_components": 0,
+      "mismatch_small_components": 37,
+      "unknown_object_pixels": 73,
+      "boundary_gradient_ratio": 5.124486991337368,
+      "temporal_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          251,
+          252
+        ],
+        [
+          502,
+          503
+        ],
+        [
+          753,
+          754
+        ],
+        [
+          1003,
+          1004
+        ]
+      ],
+      "temporal_delta_mean": 0.02564102564102564,
+      "temporal_delta_max": 1.0,
+      "temporal_low_instances": [],
+      "temporal_warning_instances": []
+    },
+    "right": {
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        "12 sampled object pixels are outside the palette tolerance"
+      ],
+      "frames": 1005,
+      "fps": 60.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sampled_frames": [
+        {
+          "frame": 0,
+          "valid_fraction": 0.8576388888888888,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 4,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 80,
+          "valid_fraction": 0.8644772376543209,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 3,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 221,
+          "valid_fraction": 0.8614019097222222,
+          "consistency_fraction": 0.9999988803064377,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 2,
+          "visible_instances": 3,
+          "mean_instance_consistency": 0.999874071275658
+        },
+        {
+          "frame": 502,
+          "valid_fraction": 0.8605015432098766,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 3,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 723,
+          "valid_fraction": 0.8399845679012345,
+          "consistency_fraction": 0.9999844987231541,
+          "unknown_fraction": 6.889456375962227e-06,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 5,
+          "visible_instances": 9,
+          "mean_instance_consistency": 0.9999975397050598
+        },
+        {
+          "frame": 904,
+          "valid_fraction": 0.8588368055555555,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 5,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 1004,
+          "valid_fraction": 0.8369902584876543,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 6,
+          "mean_instance_consistency": 1.0
+        }
+      ],
+      "instance_color_match_fraction": 0.9999976612484514,
+      "instance_consistency_min": 0.9996222138269739,
+      "instance_consistency_mean": 0.9999878809446214,
+      "mismatch_large_components": 0,
+      "mismatch_small_components": 7,
+      "unknown_object_pixels": 12,
+      "boundary_gradient_ratio": 4.885036178997585,
+      "temporal_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          251,
+          252
+        ],
+        [
+          502,
+          503
+        ],
+        [
+          753,
+          754
+        ],
+        [
+          1003,
+          1004
+        ]
+      ],
+      "temporal_delta_mean": 0.07407407407407407,
+      "temporal_delta_max": 1.0,
+      "temporal_low_instances": [],
+      "temporal_warning_instances": []
+    }
+  }
+}

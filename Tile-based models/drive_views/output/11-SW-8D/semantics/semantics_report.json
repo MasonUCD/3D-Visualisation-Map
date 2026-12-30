@@ -1,5 +1,6 @@
 {
   "tile": "11-SW-8D",
+  "label_kind": "semantic",
   "mesh": {
     "tile": "11-SW-8D",
     "groups": 809,
@@ -27,9 +28,10 @@
     "supersample": 2,
     "overlay_alpha": 0.78,
     "overlay_shade_min": 0.42,
-    "seam_strength": 0.55,
+    "seam_strength": 0.0,
     "seam_width": 1,
     "terrain_bias": 1.0,
+    "split_tb_furniture": false,
     "near": null,
     "far": null
   },
@@ -141,8 +143,8 @@
         "其他": 0.0
       },
       "outputs": {
-        "semantic": "E:\\3D-Visualisation-Map\\Tile-based models\\drive_views\\output\\11-SW-8D\\semantics\\rear_semantic.mp4",
-        "segmentation": "E:\\3D-Visualisation-Map\\Tile-based models\\drive_views\\output\\11-SW-8D\\semantics\\rear_segmentation.mp4"
+        "semantic": "C:\\Users\\mason\\AppData\\Local\\Temp\\kilo\\sem_rear\\rear_semantic.mp4",
+        "segmentation": "C:\\Users\\mason\\AppData\\Local\\Temp\\kilo\\sem_rear\\rear_segmentation.mp4"
       }
     },
     "left": {
@@ -168,8 +170,8 @@
         "其他": 0.0
       },
       "outputs": {
-        "semantic": "E:\\3D-Visualisation-Map\\Tile-based models\\drive_views\\output\\11-SW-8D\\semantics\\left_semantic.mp4",
-        "segmentation": "E:\\3D-Visualisation-Map\\Tile-based models\\drive_views\\output\\11-SW-8D\\semantics\\left_segmentation.mp4"
+        "semantic": "C:\\Users\\mason\\AppData\\Local\\Temp\\kilo\\sem_left\\left_semantic.mp4",
+        "segmentation": "C:\\Users\\mason\\AppData\\Local\\Temp\\kilo\\sem_left\\left_segmentation.mp4"
       }
     },
     "right": {
@@ -195,10 +197,10 @@
         "其他": 0.0
       },
       "outputs": {
-        "semantic": "E:\\3D-Visualisation-Map\\Tile-based models\\drive_views\\output\\11-SW-8D\\semantics\\right_semantic.mp4",
-        "segmentation": "E:\\3D-Visualisation-Map\\Tile-based models\\drive_views\\output\\11-SW-8D\\semantics\\right_segmentation.mp4"
+        "semantic": "C:\\Users\\mason\\AppData\\Local\\Temp\\kilo\\sem_right\\right_semantic.mp4",
+        "segmentation": "C:\\Users\\mason\\AppData\\Local\\Temp\\kilo\\sem_right\\right_segmentation.mp4"
       }
     }
   },
-  "elapsed_seconds": 6230.2
+  "elapsed_seconds": 14631.3
 }

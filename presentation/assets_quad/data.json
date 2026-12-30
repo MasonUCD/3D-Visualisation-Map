@@ -1,0 +1,727 @@
+{
+ "tiles": {
+  "11-NW-24B": {
+   "tile": "11-NW-24B",
+   "road_zh": "街市街",
+   "road_en": "Market Street",
+   "radius_m": 11.6,
+   "drive_len_m": 134.0,
+   "frames": 1005,
+   "fps": 60,
+   "duration_s": 16.75,
+   "total_view_frames": 4020,
+   "grid_mb": 240.4,
+   "grid_mb_min": 49.39,
+   "grid_mb_max": 69.53,
+   "grid_resolution": [
+    3840,
+    2160
+   ],
+   "views": {
+    "front": {
+     "mean_depth_m": 28.7,
+     "coverage": 0.965,
+     "mb": 69.5,
+     "frames": 1005,
+     "verified": true,
+     "semantic_top": [
+      [
+       "基础设施(TB)",
+       0.4407049041096366
+      ],
+      [
+       "建筑",
+       0.37876432107021135
+      ],
+      [
+       "地形(TB)",
+       0.11844304208443111
+      ]
+     ]
+    },
+    "rear": {
+     "mean_depth_m": 25.3,
+     "coverage": 0.98,
+     "mb": 64.2,
+     "frames": 1005,
+     "verified": true,
+     "semantic_top": [
+      [
+       "基础设施(TB)",
+       0.4831553443867362
+      ],
+      [
+       "建筑",
+       0.4117257609341122
+      ],
+      [
+       "地形(TB)",
+       0.07748209629256161
+      ]
+     ]
+    },
+    "left": {
+     "mean_depth_m": 23.2,
+     "coverage": 0.9786,
+     "mb": 57.3,
+     "frames": 1005,
+     "verified": true,
+     "semantic_top": [
+      [
+       "基础设施(TB)",
+       0.4039606985651372
+      ],
+      [
+       "建筑",
+       0.3163697681275116
+      ],
+      [
+       "地形(TB)",
+       0.22772677041339753
+      ]
+     ]
+    },
+    "right": {
+     "mean_depth_m": 12.0,
+     "coverage": 0.9978,
+     "mb": 49.4,
+     "frames": 1005,
+     "verified": true,
+     "semantic_top": [
+      [
+       "建筑",
+       0.47274553469374286
+      ],
+      [
+       "地形(TB)",
+       0.36353565120730497
+      ],
+      [
+       "基础设施(TB)",
+       0.13224427564603264
+      ]
+     ]
+    }
+   },
+   "coverage_min": 0.965,
+   "coverage_max": 0.9978,
+   "instance_groups": 975,
+   "instance_colors": 130,
+   "instance_mesh_counts": {
+    "BUILDING": 813,
+    "INFRASTRUCTURE": 5,
+    "INFRASTRUCTURE(TB)": 154,
+    "TERRAIN(TB)": 1,
+    "VEGETATION(TB)": 1,
+    "WATERBODY": 1
+   },
+   "semantic_groups": 822,
+   "semantic_mesh_counts": {
+    "BUILDING": 813,
+    "INFRASTRUCTURE": 5,
+    "INFRASTRUCTURE(TB)": 1,
+    "TERRAIN(TB)": 1,
+    "VEGETATION(TB)": 1,
+    "WATERBODY": 1
+   },
+   "semantic_triangles": 2872886,
+   "sem_pass": true,
+   "inst_pass": true,
+   "grid_verified": true,
+   "pc_match": {
+    "groups": 975,
+    "matched": 922,
+    "fraction": 0.9456
+   },
+   "drone": {
+    "nadir": 32,
+    "oblique": 80,
+    "photos": 112,
+    "route_m": 1919.2,
+    "alt_m": 400.4,
+    "spacing_m": 53.0,
+    "min_margin_m": 13.4,
+    "video": {
+     "fps": 24,
+     "speed_mps": 40.0,
+     "frames": 1152,
+     "duration_s": 48.0,
+     "min_margin_m": 13.375545501708984
+    }
+   },
+   "pointcloud": {
+    "points": 7285993,
+    "instances": 1270,
+    "building_instances": 917,
+    "tiles": 5967,
+    "semantic_counts": {
+     "building": 4964387,
+     "infrastructure": 1124765,
+     "vegetation": 744844,
+     "terrain": 350253,
+     "water": 178,
+     "generic": 101566,
+     "unclassified": 0
+    },
+    "passed": true
+   },
+   "maps": {
+    "width": 1502,
+    "height": 1201,
+    "pixel_m": 0.5,
+    "coverage_after": 0.9999,
+    "depth_min_m": -42.7,
+    "depth_max_m": 137.0,
+    "depth_mean_m": 20.1,
+    "instances_rendered": 1225,
+    "instance_count": 1270,
+    "alignment_ok": true
+   }
+  },
+  "11-SW-8A": {
+   "tile": "11-SW-8A",
+   "road_zh": "皇后大道西",
+   "road_en": "Queen's Road West",
+   "radius_m": 22.4,
+   "drive_len_m": 134.0,
+   "frames": 1005,
+   "fps": 60,
+   "duration_s": 16.75,
+   "total_view_frames": 4020,
+   "grid_mb": 196.1,
+   "grid_mb_min": 40.97,
+   "grid_mb_max": 57.11,
+   "grid_resolution": [
+    3840,
+    2160
+   ],
+   "views": {
+    "front": {
+     "mean_depth_m": 20.0,
+     "coverage": 1.0,
+     "mb": 57.1,
+     "frames": 1005,
+     "verified": true,
+     "semantic_top": [
+      [
+       "基础设施(TB)",
+       0.5295379967446717
+      ],
+      [
+       "建筑",
+       0.29659484214728826
+      ],
+      [
+       "植被(TB)",
+       0.1477749907868067
+      ]
+     ]
+    },
+    "rear": {
+     "mean_depth_m": 19.9,
+     "coverage": 1.0,
+     "mb": 55.4,
+     "frames": 1005,
+     "verified": true,
+     "semantic_top": [
+      [
+       "基础设施(TB)",
+       0.5006170689761071
+      ],
+      [
+       "建筑",
+       0.31108320281309504
+      ],
+      [
+       "植被(TB)",
+       0.1715125990418279
+      ]
+     ]
+    },
+    "left": {
+     "mean_depth_m": 7.8,
+     "coverage": 1.0,
+     "mb": 42.6,
+     "frames": 1005,
+     "verified": true,
+     "semantic_top": [
+      [
+       "建筑",
+       0.499476567778392
+      ],
+      [
+       "基础设施(TB)",
+       0.4288737562189055
+      ],
+      [
+       "地形(TB)",
+       0.07037945304342486
+      ]
+     ]
+    },
+    "right": {
+     "mean_depth_m": 7.8,
+     "coverage": 1.0,
+     "mb": 41.0,
+     "frames": 1005,
+     "verified": true,
+     "semantic_top": [
+      [
+       "基础设施(TB)",
+       0.4036139595233708
+      ],
+      [
+       "建筑",
+       0.3833466540753025
+      ],
+      [
+       "植被(TB)",
+       0.12942726951661446
+      ]
+     ]
+    }
+   },
+   "coverage_min": 1.0,
+   "coverage_max": 1.0,
+   "instance_groups": 1220,
+   "instance_colors": 138,
+   "instance_mesh_counts": {
+    "BUILDING": 764,
+    "INFRASTRUCTURE": 11,
+    "INFRASTRUCTURE(TB)": 439,
+    "TERRAIN(TB)": 1,
+    "VEGETATION(TB)": 1,
+    "WATERBODY": 4
+   },
+   "semantic_groups": 779,
+   "semantic_mesh_counts": {
+    "BUILDING": 764,
+    "INFRASTRUCTURE": 11,
+    "INFRASTRUCTURE(TB)": 1,
+    "TERRAIN(TB)": 1,
+    "VEGETATION(TB)": 1,
+    "WATERBODY": 1
+   },
+   "semantic_triangles": 985129,
+   "sem_pass": true,
+   "inst_pass": true,
+   "grid_verified": true,
+   "pc_match": {
+    "groups": 1220,
+    "matched": 1145,
+    "fraction": 0.9385
+   },
+   "drone": {
+    "nadir": 32,
+    "oblique": 82,
+    "photos": 114,
+    "route_m": 1919.2,
+    "alt_m": 400.4,
+    "spacing_m": 53.0,
+    "min_margin_m": 13.4,
+    "video": {
+     "fps": 24,
+     "speed_mps": 40.0,
+     "frames": 1152,
+     "duration_s": 48.0,
+     "min_margin_m": 13.3526029586792
+    }
+   },
+   "pointcloud": {
+    "points": 7874316,
+    "instances": 1257,
+    "building_instances": 790,
+    "tiles": 3664,
+    "semantic_counts": {
+     "building": 6509115,
+     "infrastructure": 519391,
+     "vegetation": 318138,
+     "terrain": 233646,
+     "water": 820,
+     "generic": 293206,
+     "unclassified": 0
+    },
+    "passed": true
+   },
+   "maps": {
+    "width": 1502,
+    "height": 1202,
+    "pixel_m": 0.5,
+    "coverage_after": 0.9998,
+    "depth_min_m": -14.1,
+    "depth_max_m": 169.2,
+    "depth_mean_m": 21.5,
+    "instances_rendered": 1249,
+    "instance_count": 1257,
+    "alignment_ok": true
+   }
+  },
+  "11-SW-8D": {
+   "tile": "11-SW-8D",
+   "road_zh": "云咸街",
+   "road_en": "Wyndham Street",
+   "radius_m": 23.0,
+   "drive_len_m": 134.5,
+   "frames": 1009,
+   "fps": 60,
+   "duration_s": 16.82,
+   "total_view_frames": 4036,
+   "grid_mb": 203.4,
+   "grid_mb_min": 38.62,
+   "grid_mb_max": 62.18,
+   "grid_resolution": [
+    3840,
+    2160
+   ],
+   "views": {
+    "front": {
+     "mean_depth_m": 18.1,
+     "coverage": 0.9996,
+     "mb": 62.2,
+     "frames": 1009,
+     "verified": true,
+     "semantic_top": [
+      [
+       "建筑",
+       0.5817666687532084
+      ],
+      [
+       "基础设施(TB)",
+       0.3713353671274639
+      ],
+      [
+       "地形(TB)",
+       0.04024055994311591
+      ]
+     ]
+    },
+    "rear": {
+     "mean_depth_m": 11.8,
+     "coverage": 0.9986,
+     "mb": 54.6,
+     "frames": 1009,
+     "verified": true,
+     "semantic_top": [
+      [
+       "基础设施(TB)",
+       0.5911438701540326
+      ],
+      [
+       "建筑",
+       0.3491749104067256
+      ],
+      [
+       "地形(TB)",
+       0.04843632477013426
+      ]
+     ]
+    },
+    "left": {
+     "mean_depth_m": 6.7,
+     "coverage": 0.9999,
+     "mb": 48.0,
+     "frames": 1009,
+     "verified": true,
+     "semantic_top": [
+      [
+       "建筑",
+       0.5626519121119798
+      ],
+      [
+       "基础设施(TB)",
+       0.4017219866877118
+      ],
+      [
+       "地形(TB)",
+       0.035529073217584944
+      ]
+     ]
+    },
+    "right": {
+     "mean_depth_m": 4.2,
+     "coverage": 0.9998,
+     "mb": 38.6,
+     "frames": 1009,
+     "verified": true,
+     "semantic_top": [
+      [
+       "建筑",
+       0.6493941669435895
+      ],
+      [
+       "基础设施(TB)",
+       0.27479441193193743
+      ],
+      [
+       "地形(TB)",
+       0.07579413535192812
+      ]
+     ]
+    }
+   },
+   "coverage_min": 0.9986,
+   "coverage_max": 0.9999,
+   "instance_groups": 1151,
+   "instance_colors": 157,
+   "instance_mesh_counts": {
+    "BUILDING": 776,
+    "INFRASTRUCTURE": 29,
+    "INFRASTRUCTURE(TB)": 340,
+    "TERRAIN(TB)": 1,
+    "VEGETATION(TB)": 1,
+    "WATERBODY": 4
+   },
+   "semantic_groups": 809,
+   "semantic_mesh_counts": {
+    "BUILDING": 776,
+    "INFRASTRUCTURE": 29,
+    "INFRASTRUCTURE(TB)": 1,
+    "TERRAIN(TB)": 1,
+    "VEGETATION(TB)": 1,
+    "WATERBODY": 1
+   },
+   "semantic_triangles": 1391957,
+   "sem_pass": true,
+   "inst_pass": true,
+   "grid_verified": true,
+   "pc_match": {
+    "groups": 1151,
+    "matched": 1089,
+    "fraction": 0.9461
+   },
+   "drone": {
+    "nadir": 32,
+    "oblique": 90,
+    "photos": 122,
+    "route_m": 1919.2,
+    "alt_m": 400.4,
+    "spacing_m": 53.0,
+    "min_margin_m": 11.1,
+    "video": {
+     "fps": 24,
+     "speed_mps": 40.0,
+     "frames": 1152,
+     "duration_s": 48.0,
+     "min_margin_m": 10.720602989196777
+    }
+   },
+   "pointcloud": {
+    "points": 9801848,
+    "instances": 1246,
+    "building_instances": 876,
+    "tiles": 5063,
+    "semantic_counts": {
+     "building": 8678965,
+     "infrastructure": 475416,
+     "vegetation": 301207,
+     "terrain": 203877,
+     "water": 267,
+     "generic": 142116,
+     "unclassified": 0
+    },
+    "passed": true
+   },
+   "maps": {
+    "width": 1502,
+    "height": 1201,
+    "pixel_m": 0.5,
+    "coverage_after": 0.9999,
+    "depth_min_m": -3.3,
+    "depth_max_m": 349.8,
+    "depth_mean_m": 45.1,
+    "instances_rendered": 1235,
+    "instance_count": 1246,
+    "alignment_ok": true
+   }
+  },
+  "11-SW-15A": {
+   "tile": "11-SW-15A",
+   "road_zh": "爱群道",
+   "road_en": "Oi Kwan Road",
+   "radius_m": 18.4,
+   "drive_len_m": 134.0,
+   "frames": 1005,
+   "fps": 60,
+   "duration_s": 16.75,
+   "total_view_frames": 4020,
+   "grid_mb": 204.7,
+   "grid_mb_min": 40.87,
+   "grid_mb_max": 63.26,
+   "grid_resolution": [
+    3840,
+    2160
+   ],
+   "views": {
+    "front": {
+     "mean_depth_m": 20.0,
+     "coverage": 0.9995,
+     "mb": 53.2,
+     "frames": 1005,
+     "verified": true,
+     "semantic_top": [
+      [
+       "基础设施(TB)",
+       0.5234759059432732
+      ],
+      [
+       "建筑",
+       0.3180530472731824
+      ],
+      [
+       "植被(TB)",
+       0.0917572769150116
+      ]
+     ]
+    },
+    "rear": {
+     "mean_depth_m": 24.5,
+     "coverage": 0.9925,
+     "mb": 63.3,
+     "frames": 1005,
+     "verified": true,
+     "semantic_top": [
+      [
+       "基础设施(TB)",
+       0.4719032891711031
+      ],
+      [
+       "建筑",
+       0.2511181218861959
+      ],
+      [
+       "植被(TB)",
+       0.20805829756966143
+      ]
+     ]
+    },
+    "left": {
+     "mean_depth_m": 9.4,
+     "coverage": 0.9939,
+     "mb": 47.4,
+     "frames": 1005,
+     "verified": true,
+     "semantic_top": [
+      [
+       "基础设施(TB)",
+       0.3907047278448533
+      ],
+      [
+       "建筑",
+       0.265730231328788
+      ],
+      [
+       "地形(TB)",
+       0.20825028877678112
+      ]
+     ]
+    },
+    "right": {
+     "mean_depth_m": 8.2,
+     "coverage": 1.0,
+     "mb": 40.9,
+     "frames": 1005,
+     "verified": true,
+     "semantic_top": [
+      [
+       "基础设施(TB)",
+       0.405613432024104
+      ],
+      [
+       "建筑",
+       0.26977917036012317
+      ],
+      [
+       "地形(TB)",
+       0.26467870124075954
+      ]
+     ]
+    }
+   },
+   "coverage_min": 0.9925,
+   "coverage_max": 1.0,
+   "instance_groups": 854,
+   "instance_colors": 141,
+   "instance_mesh_counts": {
+    "BUILDING": 512,
+    "INFRASTRUCTURE": 13,
+    "INFRASTRUCTURE(TB)": 324,
+    "TERRAIN(TB)": 1,
+    "VEGETATION(TB)": 1,
+    "WATERBODY": 3
+   },
+   "semantic_groups": 529,
+   "semantic_mesh_counts": {
+    "BUILDING": 512,
+    "INFRASTRUCTURE": 13,
+    "INFRASTRUCTURE(TB)": 1,
+    "TERRAIN(TB)": 1,
+    "VEGETATION(TB)": 1,
+    "WATERBODY": 1
+   },
+   "semantic_triangles": 1107007,
+   "sem_pass": true,
+   "inst_pass": true,
+   "grid_verified": true,
+   "pc_match": {
+    "groups": 854,
+    "matched": 802,
+    "fraction": 0.9391
+   },
+   "drone": {
+    "nadir": 32,
+    "oblique": 88,
+    "photos": 120,
+    "route_m": 1919.2,
+    "alt_m": 400.4,
+    "spacing_m": 53.0,
+    "min_margin_m": 13.4,
+    "video": {
+     "fps": 24,
+     "speed_mps": 40.0,
+     "frames": 1152,
+     "duration_s": 48.0,
+     "min_margin_m": 13.378161430358887
+    }
+   },
+   "pointcloud": {
+    "points": 7509478,
+    "instances": 1344,
+    "building_instances": 721,
+    "tiles": 4165,
+    "semantic_counts": {
+     "building": 5631673,
+     "infrastructure": 490278,
+     "vegetation": 571892,
+     "terrain": 509733,
+     "water": 1073,
+     "generic": 304829,
+     "unclassified": 0
+    },
+    "passed": true
+   },
+   "maps": {
+    "width": 1502,
+    "height": 1202,
+    "pixel_m": 0.5,
+    "coverage_after": 0.9999,
+    "depth_min_m": -1.1,
+    "depth_max_m": 219.3,
+    "depth_mean_m": 22.2,
+    "instances_rendered": 1279,
+    "instance_count": 1344,
+    "alignment_ok": true
+   }
+  }
+ },
+ "totals": {
+  "photos": 468,
+  "oblique": 340,
+  "nadir": 128,
+  "points": 32471635,
+  "pc_instances": 5117,
+  "grid_videos": 16,
+  "grid_mb": 844.6,
+  "grid_frames": 16096,
+  "maps": 16
+ }
+}

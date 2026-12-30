@@ -11,9 +11,9 @@ cloud).  Every source object inherits the label of its folder, and aggregate
 folders such as INFRASTRUCTURE(TB) stay separate from TERRAIN(TB), so a lamp
 post or a road surface is never merged into a generic "ground" class.
 
-Each label has exactly one colour.  Object identity is kept separately so that
-adjacent objects of the same label can receive a thin boundary seam without
-shading the objects themselves.
+Each label has exactly one colour.  Object identity is kept separately in the
+cache metadata for traceability, but semantic renders paint one flat class
+colour and never draw boundary seams between same-class objects.
 
 The cache is versioned under ``output/<tile>/semantics/cache``.
 """
@@ -94,7 +94,6 @@ BASE_COLORS_RGB = np.array(
     dtype=np.uint8,
 )
 
-SEAM_CLASSES = {CLASS_BUILDING, CLASS_INFRASTRUCTURE, CLASS_GENERIC}
 SURFACE_CLASSES = {CLASS_INFRASTRUCTURE_TB, CLASS_TERRAIN_TB}
 PER_OBJECT_CLASSES = {CLASS_BUILDING, CLASS_INFRASTRUCTURE, CLASS_GENERIC}
 
