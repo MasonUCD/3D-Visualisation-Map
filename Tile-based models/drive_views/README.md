@@ -14,6 +14,7 @@ python "Tile-based models/drive_views/validate_semantics.py" --tile 11-NW-19B
 python "Tile-based models/drive_views/instance_scene.py" --tile 11-NW-19B --rebuild
 python "Tile-based models/drive_views/render_semantics.py" --tile 11-NW-19B --label-kind instance
 python "Tile-based models/drive_views/validate_instances.py" --tile 11-NW-19B
+python "Tile-based models/drive_views/make_grid.py" --tile 11-NW-19B
 ```
 
 ## 区块相关值如何得到
@@ -24,7 +25,7 @@ python "Tile-based models/drive_views/validate_instances.py" --tile 11-NW-19B
 | 道路中心线 | Overpass API 按区块边界外扩 220 m 查询，缓存在 `data/<tile>/osm_roads.json` |
 | 弯道候选 | `find_curve.py` 按曲率筛选并按半径排序 |
 | 路线 | 从选中的弯道沿相连 OSM way 自动延伸，弯心前后各取约 85 m，并裁到区块内 |
-| 路面高程 | `<tile>_pointcloud/points.ply`，按路线附近点云采样 |
+| 路面高程 | `<tile>_pointcloud/points.ply`，按路线附近点云采样；忽略 fallback/detected 点层（source 2/5），避免 11-NW-24B 这类区块的噪点把路面拉到地下 |
 | 3D 场景 | `<tile>/3dtiles` + `<tile>/vendor/Cesium` |
 | 输出 | `output/<tile>/` |
 
@@ -49,8 +50,9 @@ drive_views/
 ├─ instance_palette.py     低饱和类别色相族 + 相邻实例色差约束调色板
 ├─ tb_instances.py         把 INFRASTRUCTURE(TB) 聚合街道设施拆成实例
 ├─ validate_instances.py   实例网格、颜色、点云、视频一致性检查
+├─ make_grid.py            原视频/深度/语义分割/实例分割 2×2 田字格合并视频
 ├─ data/<tile>/            OSM 缓存、候选、路线 JSON/NPZ
-└─ output/<tile>/          original/、metadata/、depth/、semantics/、instances/、contact_sheet、route_plan
+└─ output/<tile>/          original/、metadata/、depth/、semantics/、instances/、grid/、contact_sheet、route_plan
 ```
 
 相机参数对所有区块固定：右舵驾驶位（中心线右 0.35 m）、离路面 1.50 m、前/后 0° / 180°（俯仰 −4°）、左/右 ∓65°（俯仰 −8°）、8 m/s、60 fps、1920×1080。
@@ -110,7 +112,7 @@ python "Tile-based models/drive_views/validate_semantics.py" --tile 11-NW-19B
 
 - 每个 glTF 物体直接继承所在文件夹的标签；`INFRASTRUCTURE(TB)` 和 `TERRAIN(TB)` 是两个独立标签，不会合并成统一的 ground。
 - 灯杆、栏杆、挡墙、楼梯、天桥、高架路等位于 `INFRASTRUCTURE` 文件夹，保持琥珀色，不会被 TB 路面吸收。
-- `BUILDING` 一栋建筑一个组；所有建筑使用完全相同的砖红 RGB，不再有同类深浅。相邻建筑/基础设施/其他物体之间只画一条 4K 细接缝（同标签才画），用于表示物体边界。
+- 所有同标签物体使用完全相同的颜色，同类物体之间不画任何分界线（包括建筑之间）；只有不同类别之间通过颜色区分。
 - `GENERIC` 是覆盖其它层的 catch-all 几何，默认不渲染，避免把建筑底部和地面切成灰色碎片；需要完整输出所有文件夹时可加 `--include-generic`，此时使用官方 GENERIC 标签的灰色。
 - 小型跨标签重叠结构（例如售货亭主体 + 雨棚）会合并为一个逻辑物体，并选择其中一个已有官方标签，不创建新标签。
 - 地形网格默认下移 1.0 m（`--terrain-bias`），只用于避免 `TERRAIN(TB)` 与 `INFRASTRUCTURE(TB)` 共面时土棕色切碎路面；不改变标签或缓存坐标。
@@ -131,7 +133,7 @@ output/<tile>/semantics/
 └─ semantics_validation.json 网格/视频检查结果
 ```
 
-常用参数：`--views front,left`、`--max-frames 120`、`--supersample 2`、`--overlay-alpha 0.78`、`--overlay-shade-min 0.42`、`--seam-strength 0.55`、`--seam-width 1`、`--terrain-bias 1.0`、`--include-generic`、`--rebuild`、`--no-overlay`、`--no-segmentation`、`--no-legend`。
+常用参数：`--views front,left`、`--max-frames 120`、`--supersample 2`、`--overlay-alpha 0.78`、`--overlay-shade-min 0.42`、`--terrain-bias 1.0`、`--include-generic`、`--rebuild`、`--no-overlay`、`--no-segmentation`、`--no-legend`。语义模式不画同类接缝；`--seam-strength` / `--seam-width` 只影响实例模式。
 
 `validate_semantics.py` 检查：每个三角形只属于一个组、每个官方标签只有一个固定颜色、抽样帧颜色能映射回网格、`INFRASTRUCTURE(TB)` / `TERRAIN(TB)` 没有小块碎片、渲染报告里有效深度像素的未标注比例接近 0、语义边界与图像梯度对齐。检查失败会返回非零退出码；图例区域和天空黑区不计入碎裂检查。
 
@@ -178,3 +180,25 @@ output/<tile>/instances/
 说明：语义来自静态 3D 地图/点云，行驶中的车辆、行人等动态物体不在点云里；叠加视频中它们保留原视频纹理，纯分割视频只表达静态地图。纯分割视频里的黑色是天空或没有静态几何的区域。
 
 11-SW-8D 的四个原始视频在重构后未重新渲染，SHA-256 与重构前一致。
+
+## 田字格合并视频
+
+`make_grid.py` 把同一视角的四个视频逐帧合并为 2×2 田字格：左上原视频、右上深度视频、左下语义分割视频、右下实例分割视频。默认取 `<view>_segmentation.mp4` 和 `<view>_instance_segmentation.mp4`；输入路径遵循本管线固定目录，视角列表读取 `metadata/capture_report.json`，区块名是唯一参数，因此任何已生成四类视频的区块都可直接复用。
+
+```powershell
+python "Tile-based models/drive_views/make_grid.py" --tile 11-SW-8D
+python "Tile-based models/drive_views/make_grid.py" --tile 11-SW-8D --views front --scale 0.5
+python "Tile-based models/drive_views/make_grid.py" --tile 11-NW-19B
+```
+
+默认每个象限保持 1920×1080 原始分辨率，合并输出 3840×2160 / 60 fps；`--scale 0.5` 输出 1920×1080（每象限 960×540）。需要叠加原视频纹理的版本时可加 `--semantic-kind overlay` 和/或 `--instance-kind overlay`。其他参数：`--views front,left`、`--max-frames 120`、`--no-labels`、`--out-dir`。
+
+输出：
+
+```text
+output/<tile>/grid/
+├─ <view>_grid.mp4              四个视角各自的 2×2 田字格视频（当前区块：3840×2160，60 fps）
+├─ preview_<view>_*.jpg         首帧/中间帧/末帧预览
+├─ contact_sheet_grid.jpg       四视角中间帧拼图
+└─ grid_report.json             布局、设置、来源、分辨率、帧数与输出清单
+```

@@ -207,7 +207,8 @@ def read_cloud(tile, bounds):
     sem = data["semantic_id"][mask]
     src = data["source"][mask]
     nz = data["nz"][mask]
-    keep = (sem != 0) & (src != 5)
+    ignore_sources = (src == 2) | (src == 5)
+    keep = (sem != 0) & ~ignore_sources
     return xyz[keep], nz[keep]
 
 

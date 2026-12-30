@@ -15,3 +15,10 @@ venv/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Files exceeding GitHub's 100 MiB per-file limit.
+Tile-based models/drive_views/output/11-NW-19B/instances/cache/instance_mesh_v1.npz
+Tile-based models/drive_views/output/11-NW-19B/semantics/cache/semantic_mesh_v3.npz
+Tile-based models/drive_views/output/11-NW-24B/instances/cache/instance_mesh_v1.npz
+Tile-based models/drive_views/output/11-NW-24B/semantics/cache/semantic_mesh_v3.npz
+Tile-based models/drive_views/output/11-NW-24B/depth/tile_mesh.ply
