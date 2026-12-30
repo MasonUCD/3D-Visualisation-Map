@@ -1,0 +1,207 @@
+{
+  "tile": "11-SW-15A",
+  "passed": true,
+  "scene": {
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "groups": 529,
+    "triangles": 1107007,
+    "vertices": 3320017,
+    "group_counts": {
+      "BUILDING": 512,
+      "INFRASTRUCTURE": 13,
+      "INFRASTRUCTURE(TB)": 1,
+      "TERRAIN(TB)": 1,
+      "VEGETATION(TB)": 1,
+      "WATERBODY": 1
+    },
+    "unique_colours": 6,
+    "class_colours": {
+      "BUILDING": [
+        [
+          190,
+          82,
+          70
+        ]
+      ],
+      "INFRASTRUCTURE": [
+        [
+          214,
+          154,
+          72
+        ]
+      ],
+      "INFRASTRUCTURE(TB)": [
+        [
+          72,
+          80,
+          94
+        ]
+      ],
+      "TERRAIN(TB)": [
+        [
+          148,
+          116,
+          84
+        ]
+      ],
+      "VEGETATION(TB)": [
+        [
+          72,
+          138,
+          88
+        ]
+      ],
+      "WATERBODY": [
+        [
+          58,
+          112,
+          180
+        ]
+      ]
+    }
+  },
+  "views": {
+    "front": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "frames": 1005,
+      "fps": 60.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sampled_frames": [
+        0,
+        80,
+        221,
+        502,
+        723,
+        904,
+        1004
+      ],
+      "known_fraction": 0.9983702728801944,
+      "class_pixel_fractions": {
+        "BUILDING": 0.26707565667772215,
+        "INFRASTRUCTURE": 0.0,
+        "INFRASTRUCTURE(TB)": 0.5965861752296611,
+        "TERRAIN(TB)": 0.0725148369254516,
+        "VEGETATION(TB)": 0.06382333116716522,
+        "WATERBODY": 0.0,
+        "GENERIC": 0.0
+      },
+      "surface_speckle_components": 0,
+      "surface_components_total": 27,
+      "surface_mean_largest_fraction": 0.9987345869140573,
+      "enclosed_unlabeled_holes": 0,
+      "boundary_gradient_ratio": 1.8064543349402291
+    },
+    "rear": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "frames": 1005,
+      "fps": 60.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sampled_frames": [
+        0,
+        80,
+        221,
+        502,
+        723,
+        904,
+        1004
+      ],
+      "known_fraction": 0.9880429568251199,
+      "class_pixel_fractions": {
+        "BUILDING": 0.2318685465784501,
+        "INFRASTRUCTURE": 0.0,
+        "INFRASTRUCTURE(TB)": 0.5288541373229306,
+        "TERRAIN(TB)": 0.0797497521529862,
+        "VEGETATION(TB)": 0.15952756394563303,
+        "WATERBODY": 0.0,
+        "GENERIC": 0.0
+      },
+      "surface_speckle_components": 0,
+      "surface_components_total": 24,
+      "surface_mean_largest_fraction": 0.9995785644057406,
+      "enclosed_unlabeled_holes": 0,
+      "boundary_gradient_ratio": 2.2569791759763445
+    },
+    "left": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "frames": 1005,
+      "fps": 60.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sampled_frames": [
+        0,
+        80,
+        221,
+        502,
+        723,
+        904,
+        1004
+      ],
+      "known_fraction": 0.9946829636782755,
+      "class_pixel_fractions": {
+        "BUILDING": 0.2728740793226085,
+        "INFRASTRUCTURE": 0.0,
+        "INFRASTRUCTURE(TB)": 0.43318106639055315,
+        "TERRAIN(TB)": 0.2181415186112378,
+        "VEGETATION(TB)": 0.07580333567560056,
+        "WATERBODY": 0.0,
+        "GENERIC": 0.0
+      },
+      "surface_speckle_components": 0,
+      "surface_components_total": 15,
+      "surface_mean_largest_fraction": 0.9998638975768133,
+      "enclosed_unlabeled_holes": 0,
+      "boundary_gradient_ratio": 2.150801352092198
+    },
+    "right": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "frames": 1005,
+      "fps": 60.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sampled_frames": [
+        0,
+        80,
+        221,
+        502,
+        723,
+        904,
+        1004
+      ],
+      "known_fraction": 0.9991355678773908,
+      "class_pixel_fractions": {
+        "BUILDING": 0.2308230901735816,
+        "INFRASTRUCTURE": 1.348433712401693e-05,
+        "INFRASTRUCTURE(TB)": 0.4568243216910762,
+        "TERRAIN(TB)": 0.2899504275236366,
+        "VEGETATION(TB)": 0.022388676274581635,
+        "WATERBODY": 0.0,
+        "GENERIC": 0.0
+      },
+      "surface_speckle_components": 0,
+      "surface_components_total": 12,
+      "surface_mean_largest_fraction": 0.9996176231431332,
+      "enclosed_unlabeled_holes": 0,
+      "boundary_gradient_ratio": 1.4898186496325903
+    }
+  }
+}

@@ -1,0 +1,592 @@
+{
+  "tile": "11-SW-15A",
+  "passed": true,
+  "scene": {
+    "passed": true,
+    "errors": [],
+    "warnings": [
+      "2 instance(s) merge small cross-label parts into one physical object"
+    ],
+    "groups": 854,
+    "triangles": 1107007,
+    "vertices": 3320017,
+    "unique_instance_colours": 141,
+    "repeated_colour_instances": 713,
+    "class_colour_counts": {
+      "BUILDING": 84,
+      "INFRASTRUCTURE": 13,
+      "INFRASTRUCTURE(TB)": 39,
+      "TERRAIN(TB)": 1,
+      "VEGETATION(TB)": 1,
+      "WATERBODY": 3
+    },
+    "neighbour_edges": 3777,
+    "min_neighbour_delta_e": 7.071067810058594,
+    "mean_neighbour_delta_e": 41.565425921029316,
+    "adjacent_pairs_below_threshold": 0,
+    "merged_groups": [
+      {
+        "label": "I361131505703063A0",
+        "object_ids": [
+          "B361171505301063A0",
+          "I361131505703063A0"
+        ],
+        "folders": [
+          "BUILDING",
+          "INFRASTRUCTURE"
+        ]
+      },
+      {
+        "label": "I366501518704063A0",
+        "object_ids": [
+          "B366631525101063A0",
+          "B366871521501063A0",
+          "I366501518704063A0"
+        ],
+        "folders": [
+          "BUILDING",
+          "INFRASTRUCTURE"
+        ]
+      }
+    ],
+    "pointcloud_check": {
+      "passed": true,
+      "instances_csv": "E:\\3D-Visualisation-Map\\Tile-based models\\download\\11-SW-15A_pointcloud\\instances.csv",
+      "groups": 854,
+      "matched_groups": 802,
+      "missing_groups": [
+        "B360141553401063A0",
+        "B360281534802063A0",
+        "B360841541701063A0",
+        "B361101530502063A0",
+        "B361211548801063A0",
+        "B361391546701063A0",
+        "B361441534801063A0",
+        "B361511557802063A0",
+        "B361511558001063A0",
+        "B361591542202063A0",
+        "B361701555202063A0",
+        "B361721530201063A0",
+        "B361861541302063A0",
+        "B362001538002063A0",
+        "B362091543002063A0",
+        "B362171559501063A0",
+        "B362361548201063A0",
+        "B362711529402063A0",
+        "B362751559602063A0",
+        "B363361558801063A0",
+        "B363471553201063A0",
+        "B363481551001063A0",
+        "B363801537402063A0",
+        "B364061509102063A0",
+        "B364251509701063A0",
+        "B364411555601063A0",
+        "B364581545902063A0",
+        "B364781556701063A0",
+        "B365131558602063A0",
+        "B365161539501063A0",
+        "B365351543202063A0",
+        "B365371539301063A0",
+        "B365481535802063A0",
+        "B365571543701063A0",
+        "B365751558102063A0",
+        "B365861520901063A0",
+        "B365861558402063A0",
+        "B365861558501063A0",
+        "B365881537601063A0",
+        "B365971522801063A0",
+        "B366001543402063A0",
+        "B366071524901063A0",
+        "B366371535902063A0",
+        "B366371544101063A0",
+        "B366641540901063A0",
+        "B366761548101063A0",
+        "B366811540802063A0",
+        "B367201516402063A0",
+        "B367411539101063A0",
+        "I362141556503063A0",
+        "I362331536103063A0",
+        "I366161547703063A0"
+      ],
+      "mismatched_groups": [],
+      "matched_fraction": 0.9391100702576113
+    }
+  },
+  "views": {
+    "front": {
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        "35 small mislabelled speckle components (compression-level)",
+        "258 sampled object pixels are outside the palette tolerance",
+        "thin instances are only 94.3% one colour at compression edges",
+        "low-consistency instances: B363871525901063A0@723:0.943"
+      ],
+      "frames": 1005,
+      "fps": 60.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sampled_frames": [
+        {
+          "frame": 0,
+          "valid_fraction": 0.8117886766975309,
+          "consistency_fraction": 0.9999714850073516,
+          "unknown_fraction": 2.019811979267224e-05,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 13,
+          "visible_instances": 8,
+          "mean_instance_consistency": 0.9999680015863764
+        },
+        {
+          "frame": 80,
+          "valid_fraction": 0.8301220100308642,
+          "consistency_fraction": 0.9999848954971734,
+          "unknown_fraction": 7.552251413287664e-06,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 11,
+          "visible_instances": 7,
+          "mean_instance_consistency": 0.9999802952649538
+        },
+        {
+          "frame": 221,
+          "valid_fraction": 0.8449802276234568,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 5,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 502,
+          "valid_fraction": 0.847710262345679,
+          "consistency_fraction": 0.9999880533299351,
+          "unknown_fraction": 8.533335760593283e-06,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 2,
+          "visible_instances": 7,
+          "mean_instance_consistency": 0.9999032853968783
+        },
+        {
+          "frame": 723,
+          "valid_fraction": 0.8382624421296296,
+          "consistency_fraction": 0.999885515133001,
+          "unknown_fraction": 8.341862168274345e-05,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 7,
+          "visible_instances": 10,
+          "mean_instance_consistency": 0.9932906994711704
+        },
+        {
+          "frame": 904,
+          "valid_fraction": 0.8432084297839506,
+          "consistency_fraction": 0.9999708317581529,
+          "unknown_fraction": 2.916824184704746e-05,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 1,
+          "visible_instances": 8,
+          "mean_instance_consistency": 0.999924412193647
+        },
+        {
+          "frame": 1004,
+          "valid_fraction": 0.8441401427469136,
+          "consistency_fraction": 0.9999994287049484,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 1,
+          "visible_instances": 6,
+          "mean_instance_consistency": 0.9999982090407622
+        }
+      ],
+      "instance_color_match_fraction": 0.9999715267020284,
+      "instance_consistency_min": 0.943217665615142,
+      "instance_consistency_mean": 0.9986513847809665,
+      "mismatch_large_components": 0,
+      "mismatch_small_components": 35,
+      "unknown_object_pixels": 258,
+      "boundary_gradient_ratio": 2.003436412130083,
+      "temporal_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          251,
+          252
+        ],
+        [
+          502,
+          503
+        ],
+        [
+          753,
+          754
+        ],
+        [
+          1003,
+          1004
+        ]
+      ],
+      "temporal_delta_mean": 0.2948793497952548,
+      "temporal_delta_max": 2.0,
+      "temporal_low_instances": [],
+      "temporal_warning_instances": []
+    },
+    "rear": {
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        "414 small mislabelled speckle components (compression-level)",
+        "1355 sampled object pixels are outside the palette tolerance"
+      ],
+      "frames": 1005,
+      "fps": 60.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sampled_frames": [
+        {
+          "frame": 0,
+          "valid_fraction": 0.8264771412037037,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 13,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 80,
+          "valid_fraction": 0.8327811535493828,
+          "consistency_fraction": 0.9999334049471438,
+          "unknown_fraction": 6.312052835935848e-05,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 10,
+          "visible_instances": 12,
+          "mean_instance_consistency": 0.9996783674760433
+        },
+        {
+          "frame": 221,
+          "valid_fraction": 0.8332947530864198,
+          "consistency_fraction": 0.9999872679290708,
+          "unknown_fraction": 1.157460993564517e-05,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 3,
+          "visible_instances": 14,
+          "mean_instance_consistency": 0.9989556431153911
+        },
+        {
+          "frame": 502,
+          "valid_fraction": 0.8432875192901235,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 6,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 723,
+          "valid_fraction": 0.8263831018518518,
+          "consistency_fraction": 0.9997613195237128,
+          "unknown_fraction": 0.00017273697061370645,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 140,
+          "visible_instances": 8,
+          "mean_instance_consistency": 0.9994559689727731
+        },
+        {
+          "frame": 904,
+          "valid_fraction": 0.8199233217592593,
+          "consistency_fraction": 0.9996229839788777,
+          "unknown_fraction": 0.00027996821537319585,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 135,
+          "visible_instances": 7,
+          "mean_instance_consistency": 0.9992387136621471
+        },
+        {
+          "frame": 1004,
+          "valid_fraction": 0.823080150462963,
+          "consistency_fraction": 0.9996396637095655,
+          "unknown_fraction": 0.0002660043509874679,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 126,
+          "visible_instances": 7,
+          "mean_instance_consistency": 0.9988211036450867
+        }
+      ],
+      "instance_color_match_fraction": 0.9998503038657075,
+      "instance_consistency_min": 0.9854132901134521,
+      "instance_consistency_mean": 0.9994565057650866,
+      "mismatch_large_components": 0,
+      "mismatch_small_components": 414,
+      "unknown_object_pixels": 1355,
+      "boundary_gradient_ratio": 2.3844134296689714,
+      "temporal_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          251,
+          252
+        ],
+        [
+          502,
+          503
+        ],
+        [
+          753,
+          754
+        ],
+        [
+          1003,
+          1004
+        ]
+      ],
+      "temporal_delta_mean": 0.26946358334633613,
+      "temporal_delta_max": 1.7320507764816284,
+      "temporal_low_instances": [],
+      "temporal_warning_instances": []
+    },
+    "left": {
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        "196 small mislabelled speckle components (compression-level)",
+        "363 sampled object pixels are outside the palette tolerance"
+      ],
+      "frames": 1005,
+      "fps": 60.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sampled_frames": [
+        {
+          "frame": 0,
+          "valid_fraction": 0.8395847800925926,
+          "consistency_fraction": 0.9999816193681313,
+          "unknown_fraction": 1.0913500172031226e-05,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 17,
+          "visible_instances": 6,
+          "mean_instance_consistency": 0.9999693370812931
+        },
+        {
+          "frame": 80,
+          "valid_fraction": 0.8057532793209876,
+          "consistency_fraction": 0.999700743950539,
+          "unknown_fraction": 0.00020588816202919542,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 179,
+          "visible_instances": 7,
+          "mean_instance_consistency": 0.9967246813718024
+        },
+        {
+          "frame": 221,
+          "valid_fraction": 0.8567568479938271,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 4,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 502,
+          "valid_fraction": 0.8614515817901235,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 3,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 723,
+          "valid_fraction": 0.8613440393518519,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 3,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 904,
+          "valid_fraction": 0.8623022762345679,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 4,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 1004,
+          "valid_fraction": 0.8590581597222222,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 4,
+          "mean_instance_consistency": 1.0
+        }
+      ],
+      "instance_color_match_fraction": 0.9999568537144653,
+      "instance_consistency_min": 0.982779827798278,
+      "instance_consistency_mean": 0.9992544771642057,
+      "mismatch_large_components": 0,
+      "mismatch_small_components": 196,
+      "unknown_object_pixels": 363,
+      "boundary_gradient_ratio": 2.1895549510206496,
+      "temporal_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          251,
+          252
+        ],
+        [
+          502,
+          503
+        ],
+        [
+          753,
+          754
+        ],
+        [
+          1003,
+          1004
+        ]
+      ],
+      "temporal_delta_mean": 0.0911605671832436,
+      "temporal_delta_max": 1.7320507764816284,
+      "temporal_low_instances": [],
+      "temporal_warning_instances": []
+    },
+    "right": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "frames": 1005,
+      "fps": 60.0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "sampled_frames": [
+        {
+          "frame": 0,
+          "valid_fraction": 0.8379701967592592,
+          "consistency_fraction": 0.9999994244985224,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 1,
+          "visible_instances": 8,
+          "mean_instance_consistency": 0.9999995397711374
+        },
+        {
+          "frame": 80,
+          "valid_fraction": 0.8598857060185185,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 5,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 221,
+          "valid_fraction": 0.8598967978395061,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 4,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 502,
+          "valid_fraction": 0.8629817708333334,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 3,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 723,
+          "valid_fraction": 0.8514597800925926,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 7,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 904,
+          "valid_fraction": 0.8460956790123457,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 8,
+          "mean_instance_consistency": 1.0
+        },
+        {
+          "frame": 1004,
+          "valid_fraction": 0.8535387731481482,
+          "consistency_fraction": 1.0,
+          "unknown_fraction": 0.0,
+          "mismatch_large_components": 0,
+          "mismatch_small_components": 0,
+          "visible_instances": 5,
+          "mean_instance_consistency": 1.0
+        }
+      ],
+      "instance_color_match_fraction": 0.9999999192453249,
+      "instance_consistency_min": 0.9999963181690992,
+      "instance_consistency_mean": 0.9999999079542274,
+      "mismatch_large_components": 0,
+      "mismatch_small_components": 1,
+      "unknown_object_pixels": 0,
+      "boundary_gradient_ratio": 1.765741160937718,
+      "temporal_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          251,
+          252
+        ],
+        [
+          502,
+          503
+        ],
+        [
+          753,
+          754
+        ],
+        [
+          1003,
+          1004
+        ]
+      ],
+      "temporal_delta_mean": 0.06451612903225806,
+      "temporal_delta_max": 1.0,
+      "temporal_low_instances": [],
+      "temporal_warning_instances": []
+    }
+  }
+}
